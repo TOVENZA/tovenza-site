@@ -3,57 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOVENZA — Coming Soon</title>
+  <title>TOVENZA</title>
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
-  <meta name="theme-color" content="#050507" />
-  <link rel="stylesheet" href="/css/coming-soon.css" />
+  <meta name="theme-color" content="#eef3f7" />
+  <link rel="stylesheet" href="/css/butterfly.css" />
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas>
-
-  <header class="topbar">
-    <a href="#" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <path d="M40 164 H58 V94 C58 64 76 48 100 48 C124 48 142 64 142 94 V164 H160 C150 164 148 160 148 152 V92 C148 56 126 36 100 36 C74 36 52 56 52 92 V152 C52 160 50 164 40 164 Z" fill="currentColor"/>
-      <path d="M62 164 H76 V96 C76 74 86 64 100 64 C114 64 124 74 124 96 V164 H138 V94 C138 66 122 54 100 54 C78 54 62 66 62 94 V164 Z" fill="currentColor"/>
-      <rect x="88" y="84" width="24" height="80" fill="currentColor"/>
-    </svg><span>TOVENZA</span></a>
-    <button type="button" class="login-btn" id="openLogin">Login</button>
-  </header>
-
-  <main>
-    <div class="badge">✦ Waitlist</div>
-    <h1>Coming soon!</h1>
-
-    <div class="card">
-      <h2>Join our waitlist!</h2>
-      <p>Private dispatches for those who move before the crowd notices.<br />Leave your address for first entry.</p>
-      <form class="waitlist-form" id="waitlistForm">
-        <input class="input" type="email" id="waitlistEmail" required placeholder="Enter email" />
-        <button class="btn-primary" type="submit">Join Waitlist</button>
-      </form>
-      <div class="status-msg" id="waitlistStatus"></div>
-    </div>
-
-    <a class="support-pill" href="mailto:support@tovenza.in">✉ support@tovenza.in</a>
-  </main>
-
-  <footer>© 2026 TOVENZA · <a href="mailto:support@tovenza.in">support@tovenza.in</a></footer>
-
-  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-      <div class="modal-head">
-        <h3 id="loginTitle">Member Login</h3>
-        <button type="button" class="close-btn" id="closeLogin" aria-label="Close">×</button>
-      </div>
-      <p>Enter your registered email to receive a private access link.</p>
-      <form id="loginForm">
-        <input class="input" type="email" id="loginEmail" required placeholder="you@tovenza.in" />
-        <button class="btn-primary" type="submit">Continue</button>
-      </form>
-      <div class="status-msg" id="loginStatus"></div>
-    </div>
+  <div class="stage">
+    <video id="butterflyVid" autoplay muted loop playsinline preload="metadata">
+      <source src="/tovenza-butterfly.mp4" type="video/mp4" />
+    </video>
   </div>
 
-  <script src="/js/coming-soon.js" defer></script>
+  <header>
+    <a class="brand" href="#top">TOVENZA</a>
+  </header>
+
+  <section id="top"></section>
+  <section id="next"></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/js/butterfly.js" defer></script>
 </body>
 </html>
