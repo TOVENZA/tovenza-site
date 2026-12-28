@@ -75,6 +75,11 @@ function applyChapterPalette(p) {
   const flyMorph = clamp01((light - 0.34) / 0.42);
   rootStyle.setProperty("--dark-fly-op", (1 - flyMorph).toFixed(3));
   rootStyle.setProperty("--light-fly-op", flyMorph.toFixed(3));
+
+  // Feed live chapter lighting & scroll straight into the GLSL liquid-glass shader!
+  window.__tovenzaShaderState = window.__tovenzaShaderState || { light: 0, scroll: 0 };
+  window.__tovenzaShaderState.light = light;
+  window.__tovenzaShaderState.scroll = p;
 }
 applyChapterPalette(0);
 
@@ -103,7 +108,7 @@ if (finePointer && !reducedMotion && cursorDot && cursorRing) {
     document.body.classList.remove("cursor-active");
   });
 
-  document.querySelectorAll("a, button, input, .foundation-mini, .horizon-card").forEach((el) => {
+  document.querySelectorAll("a, button, input, .foundation-mini, .horizon-card, .slider-btn").forEach((el) => {
     el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
     el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
   });
@@ -424,7 +429,94 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 }
 
 // =========================================================
-// 6. Dedicated Login Page Form Handler
+// 6. Phase 2: Interactive Glass Card Sliders & Specular Sheen
+// =========================================================
+document.querySelectorAll(".specular-card").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+    card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+    card.style.setProperty("--spec-op", "1");
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--spec-op", "0");
+  });
+});
+
+document.querySelectorAll(".glass-slider").forEach((slider) => {
+  const id = slider.id;
+  const cards = Array.from(slider.querySelectorAll(".slider-card"));
+  const prevBtn = document.querySelector(`[data-slider-prev="${id}"]`);
+  const nextBtn = document.querySelector(`[data-slider-next="${id}"]`);
+  const dotsWrap = document.querySelector(`[data-dots-for="${id}"]`);
+  if (!cards.length) return;
+
+  const dots = dotsWrap ? cards.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "slider-dot" + (i === 0 ? " is-active" : "");
+    b.setAttribute("aria-label", `Go to slide ${i + 1}`);
+    b.addEventListener("click", () => {
+      cards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    });
+    dotsWrap.appendChild(b);
+    return b;
+  }) : [];
+
+  function stepSize() {
+    if (cards.length < 2) return cards[0].offsetWidth;
+    return cards[1].offsetLeft - cards[0].offsetLeft;
+  }
+
+  function updateUI() {
+    const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+    const active = Math.min(cards.length - 1, Math.round(slider.scrollLeft / Math.max(1, stepSize())));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+    if (prevBtn) prevBtn.disabled = slider.scrollLeft <= 6;
+    if (nextBtn) nextBtn.disabled = slider.scrollLeft >= maxScroll - 6;
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => slider.scrollBy({ left: -stepSize(), behavior: "smooth" }));
+  if (nextBtn) nextBtn.addEventListener("click", () => slider.scrollBy({ left: stepSize(), behavior: "smooth" }));
+
+  // Keyboard arrow navigation when slider is focused
+  slider.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); slider.scrollBy({ left: stepSize(), behavior: "smooth" }); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); slider.scrollBy({ left: -stepSize(), behavior: "smooth" }); }
+  });
+
+  // Smooth desktop drag-to-scroll (preserves clean click vs drag!)
+  let dragging = false, startX = 0, startScroll = 0, moved = false;
+  slider.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") return;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = slider.scrollLeft;
+    slider.classList.add("is-dragging");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    slider.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    slider.classList.remove("is-dragging");
+  });
+  slider.addEventListener("click", (e) => {
+    if (moved) { e.preventDefault(); moved = false; }
+  }, true);
+
+  slider.addEventListener("scroll", updateUI, { passive: true });
+  window.addEventListener("resize", updateUI, { passive: true });
+  updateUI();
+});
+
+// =========================================================
+// 7. Dedicated Login Page Form Handler
 // =========================================================
 const loginForm = document.getElementById("loginForm");
 const loginEmail = document.getElementById("loginEmail");

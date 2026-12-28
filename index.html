@@ -11,7 +11,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228e" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228f" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
@@ -21,9 +21,10 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Layer 0: Obsidian → Alabaster Studio Backdrop -->
+  <!-- Layer 0: Obsidian → Alabaster Studio Backdrop + Real-Time GLSL Liquid-Glass Shader -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-spotlight"></div>
+    <canvas id="gl-shader"></canvas>
     <div class="studio-caustic studio-caustic--a"></div>
     <div class="studio-caustic studio-caustic--b"></div>
     <div class="studio-grain"></div>
@@ -178,39 +179,56 @@
 
     <section class="story-section foundations-prime" id="foundations" data-chapter="01" data-label="Foundations" aria-labelledby="foundations-prime-title">
       <div class="glass-panel foundations-prime-panel">
-        <div class="panel-header">
-          <p class="eyebrow k-reveal"><span>Institutional Architecture</span></p>
-          <h1 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h1>
-          <p class="lede">
-            Precision, restraint, and permanence across four pillars — crafted in clarity, not noise.
-          </p>
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <p class="eyebrow k-reveal"><span>Institutional Architecture</span></p>
+            <h1 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h1>
+            <p class="lede">
+              Precision, restraint, and permanence across four pillars — crafted in clarity, not noise.
+            </p>
+          </div>
+          <div class="slider-controls" aria-label="Foundations slider controls">
+            <button type="button" class="slider-btn magnetic" data-slider-prev="foundationsSlider" aria-label="Previous foundation">←</button>
+            <button type="button" class="slider-btn magnetic" data-slider-next="foundationsSlider" aria-label="Next foundation">→</button>
+          </div>
         </div>
 
-        <div class="foundations-mini-grid">
-          <a class="foundation-mini" href="/foundations#roots">
-            <span class="mini-roman">I</span>
-            <h3 class="mini-title">Roots</h3>
-            <p class="mini-sub">Origin · Identity · Clarity</p>
-            <p class="mini-copy">Know your exact ground — auditing capabilities, values, and real-world context before choosing direction.</p>
-          </a>
-          <a class="foundation-mini" href="/foundations#bearings">
-            <span class="mini-roman">II</span>
-            <h3 class="mini-title">Bearings</h3>
-            <p class="mini-sub">Direction · Judgment · Precision</p>
-            <p class="mini-copy">Disciplined choice over noise — evaluating trade-offs and priorities built to hold under pressure.</p>
-          </a>
-          <a class="foundation-mini" href="/foundations#becoming">
-            <span class="mini-roman">III</span>
-            <h3 class="mini-title">Becoming</h3>
-            <p class="mini-sub">Capability · Evolution · Execution</p>
-            <p class="mini-copy">Durable competence through stronger systems, sharper capability, and deliberate execution.</p>
-          </a>
-          <a class="foundation-mini" href="/foundations#legacy">
-            <span class="mini-roman">IV</span>
-            <h3 class="mini-title">Legacy</h3>
-            <p class="mini-sub">Continuity · Stewardship · Endurance</p>
-            <p class="mini-copy">Governance, relationships, and decisions designed to compound trust long after today.</p>
-          </a>
+        <div class="glass-slider" id="foundationsSlider" data-slider="foundations" tabindex="0" aria-label="Four Foundations carousel">
+          <div class="slider-track">
+            <a class="foundation-mini slider-card specular-card" href="/foundations#roots">
+              <span class="mini-roman">I</span>
+              <h3 class="mini-title">Roots</h3>
+              <p class="mini-sub">Origin · Identity · Clarity</p>
+              <p class="mini-copy">Know your exact ground — auditing capabilities, values, and real-world context before choosing direction.</p>
+              <span class="slide-cta">Explore Pillar →</span>
+            </a>
+            <a class="foundation-mini slider-card specular-card" href="/foundations#bearings">
+              <span class="mini-roman">II</span>
+              <h3 class="mini-title">Bearings</h3>
+              <p class="mini-sub">Direction · Judgment · Precision</p>
+              <p class="mini-copy">Disciplined choice over noise — evaluating trade-offs and priorities built to hold under pressure.</p>
+              <span class="slide-cta">Explore Pillar →</span>
+            </a>
+            <a class="foundation-mini slider-card specular-card" href="/foundations#becoming">
+              <span class="mini-roman">III</span>
+              <h3 class="mini-title">Becoming</h3>
+              <p class="mini-sub">Capability · Evolution · Execution</p>
+              <p class="mini-copy">Durable competence through stronger systems, sharper capability, and deliberate execution.</p>
+              <span class="slide-cta">Explore Pillar →</span>
+            </a>
+            <a class="foundation-mini slider-card specular-card" href="/foundations#legacy">
+              <span class="mini-roman">IV</span>
+              <h3 class="mini-title">Legacy</h3>
+              <p class="mini-sub">Continuity · Stewardship · Endurance</p>
+              <p class="mini-copy">Governance, relationships, and decisions designed to compound trust long after today.</p>
+              <span class="slide-cta">Explore Pillar →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="slider-footer">
+          <div class="slider-dots" data-dots-for="foundationsSlider" aria-hidden="true"></div>
+          <span class="slider-hint">Drag, swipe, or use arrows</span>
         </div>
 
         <div class="ethos-metrics">
@@ -231,26 +249,38 @@
     </section>
 
     <section class="story-section horizons" id="horizons" data-chapter="02" data-label="Horizons" aria-labelledby="horizons-title">
-      <div class="section-head">
-        <p class="eyebrow k-reveal"><span>Disciplines</span></p>
-        <h2 id="horizons-title" class="section-title k-reveal"><span>Three <em>Horizons</em></span></h2>
+      <div class="panel-header-row section-head-row">
+        <div class="section-head">
+          <p class="eyebrow k-reveal"><span>Disciplines</span></p>
+          <h2 id="horizons-title" class="section-title k-reveal"><span>Three <em>Horizons</em></span></h2>
+        </div>
+        <div class="slider-controls" aria-label="Horizons slider controls">
+          <button type="button" class="slider-btn magnetic" data-slider-prev="horizonsSlider" aria-label="Previous horizon">←</button>
+          <button type="button" class="slider-btn magnetic" data-slider-next="horizonsSlider" aria-label="Next horizon">→</button>
+        </div>
       </div>
-      <div class="horizon-grid">
-        <article class="glass-panel horizon-card">
-          <span class="card-index">I</span>
-          <h3>Career</h3>
-          <p>Compare your skills with a target role and chart decisive, measurable next steps.</p>
-        </article>
-        <article class="glass-panel horizon-card">
-          <span class="card-index">II</span>
-          <h3>Astrology</h3>
-          <p>Structured Vedic diagnostics and illustrative birth-chart clarity, engineered with mathematical rigor.</p>
-        </article>
-        <article class="glass-panel horizon-card">
-          <span class="card-index">III</span>
-          <h3>Learning &amp; Business</h3>
-          <p>Guided skill pathways and focused practice frameworks designed for enduring capability.</p>
-        </article>
+      <div class="glass-slider" id="horizonsSlider" data-slider="horizons" tabindex="0" aria-label="Three Horizons carousel">
+        <div class="slider-track slider-track--horizons">
+          <article class="glass-panel horizon-card slider-card specular-card">
+            <span class="card-index">I</span>
+            <h3>Career</h3>
+            <p>Compare your skills with a target role and chart decisive, measurable next steps.</p>
+          </article>
+          <article class="glass-panel horizon-card slider-card specular-card">
+            <span class="card-index">II</span>
+            <h3>Astrology</h3>
+            <p>Structured Vedic diagnostics and illustrative birth-chart clarity, engineered with mathematical rigor.</p>
+          </article>
+          <article class="glass-panel horizon-card slider-card specular-card">
+            <span class="card-index">III</span>
+            <h3>Learning &amp; Business</h3>
+            <p>Guided skill pathways and focused practice frameworks designed for enduring capability.</p>
+          </article>
+        </div>
+      </div>
+      <div class="slider-footer">
+        <div class="slider-dots" data-dots-for="horizonsSlider" aria-hidden="true"></div>
+        <span class="slider-hint">Swipe to explore</span>
       </div>
     </section>
 
@@ -291,6 +321,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228e" defer></script>
+  <script src="/js/shader.js?v=20261228f" defer></script>
+  <script src="/js/studio.js?v=20261228f" defer></script>
 </body>
 </html>

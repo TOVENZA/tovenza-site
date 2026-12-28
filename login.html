@@ -11,7 +11,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228e" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228f" />
 </head>
 <body data-page="login">
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
@@ -21,9 +21,10 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Layer 0: Obsidian → Alabaster Studio Backdrop -->
+  <!-- Layer 0: Obsidian → Alabaster Studio Backdrop + Real-Time GLSL Liquid-Glass Shader -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-spotlight"></div>
+    <canvas id="gl-shader"></canvas>
     <div class="studio-caustic studio-caustic--a"></div>
     <div class="studio-caustic studio-caustic--b"></div>
     <div class="studio-grain"></div>
@@ -163,7 +164,7 @@
   </header>
   <main>
     <section class="auth-stage" id="top" data-chapter="00" data-label="Access" aria-labelledby="login-title">
-      <div class="glass-panel auth-card">
+      <div class="glass-panel auth-card specular-card">
         <p class="eyebrow k-reveal"><span>Private Access</span></p>
         <h1 id="login-title" class="display-title auth-title k-reveal"><span>Member <em>Login</em></span></h1>
         <p class="lede auth-copy">Access is currently by invitation. Enter your email to request a private access link.</p>
@@ -215,6 +216,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228e" defer></script>
+  <script src="/js/shader.js?v=20261228f" defer></script>
+  <script src="/js/studio.js?v=20261228f" defer></script>
 </body>
 </html>

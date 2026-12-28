@@ -187,6 +187,16 @@ body.cursor-hover .cursor-dot {
   perspective: 1400px;
 }
 
+/* Real-Time WebGL GLSL Liquid-Glass Shader Layer */
+#gl-shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.96;
+}
+
 .studio-spotlight {
   position: absolute;
   inset: 0;
@@ -857,6 +867,163 @@ main { position: relative; z-index: 10; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s ease; }
 .site-footer a:hover { color: var(--ink); }
+
+/* Phase 2: Interactive Liquid-Glass Card Sliders & Specular Sheen */
+.panel-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(26px, 3.6vw, 38px);
+}
+.panel-header-row .panel-header { margin-bottom: 0; }
+.section-head-row { margin-bottom: 24px; }
+.section-head-row .section-head { margin-bottom: 0; }
+
+.slider-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.slider-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--card-mini-bg);
+  color: var(--ink);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ease-glass), background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.slider-btn:hover {
+  background: var(--glass-bg-strong);
+  border-color: rgba(204, 228, 255, 0.56);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18), 0 0 18px rgba(140, 198, 255, 0.22);
+}
+.slider-btn:disabled {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.glass-slider {
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 8px 4px 18px;
+  margin: -8px -4px -10px;
+  outline: none;
+}
+.glass-slider::-webkit-scrollbar { display: none; }
+.glass-slider.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.slider-track {
+  display: flex;
+  gap: clamp(16px, 2vw, 22px);
+}
+.slider-card {
+  flex: 0 0 calc(46% - 10px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-height: 256px;
+}
+.slider-track--horizons .slider-card {
+  flex: 0 0 calc(44% - 10px);
+  min-height: 240px;
+}
+
+.slide-cta {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--roman-color);
+  transition: transform 0.3s var(--ease-glass);
+}
+.slider-card:hover .slide-cta {
+  transform: translateX(4px);
+}
+
+.slider-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.slider-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.slider-dot {
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--hairline);
+  transition: width 0.35s var(--ease-glass), background 0.3s ease, box-shadow 0.3s ease;
+}
+.slider-dot.is-active {
+  width: 40px;
+  background: var(--roman-color);
+  box-shadow: 0 0 12px rgba(158, 200, 245, 0.55);
+}
+.slider-hint {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Specular optical glass sheen tracking pointer inside every card */
+.specular-card {
+  position: relative;
+  overflow: hidden;
+}
+.specular-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spec-op, 0);
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(218, 238, 255, 0.22),
+    rgba(176, 214, 255, 0.08) 38%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+@media (max-width: 860px) {
+  .panel-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .slider-card,
+  .slider-track--horizons .slider-card {
+    flex: 0 0 86%;
+  }
+}
 
 /* Responsive */
 @media (max-width: 860px) {
