@@ -46,18 +46,23 @@ function applyChapterPalette(p) {
   const inkT = clamp01((light - 0.42) / 0.18);
 
   rootStyle.setProperty("--bg-base", `rgb(${bg[0] | 0}, ${bg[1] | 0}, ${bg[2] | 0})`);
-  rootStyle.setProperty("--topbar-fade", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.86, 0.88));
-  rootStyle.setProperty("--ink", mixRgb([245, 247, 252], [22, 32, 48], inkT));
-  rootStyle.setProperty("--ink-soft", mixRgba([226, 235, 248], [52, 66, 88], inkT, 0.84, 0.94));
-  rootStyle.setProperty("--ink-muted", mixRgba([182, 200, 226], [88, 106, 132], inkT, 0.74, 0.94));
-  rootStyle.setProperty("--em-color", mixRgb([214, 233, 255], [40, 62, 100], inkT));
-  rootStyle.setProperty("--roman-color", mixRgb([166, 207, 251], [48, 72, 118], inkT));
-  rootStyle.setProperty("--hairline", mixRgba([214, 232, 255], [32, 48, 74], inkT, 0.15, 0.14));
-  rootStyle.setProperty("--glass-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.74, 0.78));
-  rootStyle.setProperty("--glass-bg-strong", mixRgba([18, 28, 48], [255, 255, 255], inkT, 0.88, 0.92));
-  rootStyle.setProperty("--glass-border", mixRgba([210, 230, 255], [255, 255, 255], inkT, 0.22, 0.94));
-  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [255, 255, 255], inkT, 0.055, 0.65));
-  rootStyle.setProperty("--card-mini-border", mixRgba([214, 232, 255], [255, 255, 255], inkT, 0.16, 0.92));
+  rootStyle.setProperty("--topbar-fade", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.86, 0.90));
+  rootStyle.setProperty("--topbar-solid", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.78, 0.84));
+  rootStyle.setProperty("--ink", mixRgb([245, 247, 252], [15, 23, 38], inkT));
+  rootStyle.setProperty("--ink-soft", mixRgba([226, 235, 248], [30, 44, 68], inkT, 0.86, 0.94));
+  rootStyle.setProperty("--ink-muted", mixRgba([186, 206, 232], [60, 78, 108], inkT, 0.80, 0.94));
+  rootStyle.setProperty("--em-color", mixRgb([214, 233, 255], [26, 48, 86], inkT));
+  rootStyle.setProperty("--roman-color", mixRgb([166, 207, 251], [30, 58, 106], inkT));
+  rootStyle.setProperty("--hairline", mixRgba([214, 232, 255], [24, 42, 70], inkT, 0.18, 0.22));
+  rootStyle.setProperty("--glass-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.78, 0.88));
+  rootStyle.setProperty("--glass-bg-strong", mixRgba([18, 28, 48], [255, 255, 255], inkT, 0.90, 0.96));
+  rootStyle.setProperty("--glass-border", mixRgba([210, 230, 255], [28, 52, 90], inkT, 0.26, 0.20));
+  rootStyle.setProperty("--control-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.84, 0.92));
+  rootStyle.setProperty("--control-border", mixRgba([210, 230, 255], [28, 52, 90], inkT, 0.30, 0.24));
+  rootStyle.setProperty("--control-shadow", inkT > 0.5 ? "0 10px 26px rgba(15, 23, 42, 0.12)" : "0 10px 26px rgba(0, 0, 0, 0.34)");
+  rootStyle.setProperty("--deck-dot-bg", mixRgba([190, 214, 244], [28, 52, 90], inkT, 0.28, 0.24));
+  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [240, 245, 252], inkT, 0.06, 0.88));
+  rootStyle.setProperty("--card-mini-border", mixRgba([214, 232, 255], [28, 52, 90], inkT, 0.18, 0.16));
   rootStyle.setProperty("--icon-filter", inkT > 0.5 ? "none" : "invert(1) brightness(1.06)");
 
   const flyMorph = clamp01((light - 0.35) / 0.35);
@@ -108,6 +113,7 @@ const curCanvas = document.getElementById("cursor-canvas");
 const curCtx = curCanvas ? curCanvas.getContext("2d") : null;
 const cursorDot = document.getElementById("cursorDot");
 const cursorRing = document.getElementById("cursorRing");
+const topbar = document.querySelector(".topbar");
 const scrollBar = document.getElementById("scrollBar");
 const chapterNum = document.getElementById("chapterNum");
 const chapterName = document.getElementById("chapterName");
@@ -205,6 +211,7 @@ window.addEventListener("scroll", () => {
   const max = Math.max(1, document.documentElement.scrollHeight - vh);
   scrollProgress = clamp01(window.scrollY / max);
   if (scrollBar) scrollBar.style.transform = `scaleX(${scrollProgress})`;
+  if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 36);
   applyChapterPalette(scrollProgress);
   updateChapter();
 
@@ -214,6 +221,7 @@ window.addEventListener("scroll", () => {
   lastScrollY = window.scrollY;
   lastScrollTime = now;
 }, { passive: true });
+if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 36);
 updateChapter();
 
 // =========================================================
@@ -421,7 +429,7 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
       } else if (absD === 1) {
         const sign = d > 0 ? 1 : -1;
         el.style.transform = `translate3d(${sign * xPx}px, ${compact ? 14 : 18}px, -160px) rotateY(${-sign * 16}deg) scale(${compact ? 0.78 : 0.84})`;
-        el.style.opacity = compact ? "0.28" : "0.52";
+        el.style.opacity = compact ? "0.36" : "0.58";
         el.style.zIndex = "3";
         el.style.pointerEvents = "auto";
       } else {
