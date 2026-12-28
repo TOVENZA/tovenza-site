@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOVENZA — Built to endure</title>
-  <meta name="description" content="TOVENZA — India-headquartered institution built to endure across Career, Astrology, and Learning &amp; Business." />
+  <meta name="description" content="TOVENZA — India-headquartered institution built to endure across Career, Astrology, and Learning & Business." />
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
   <meta name="theme-color" content="#eef3f7" />
   <link rel="preload" as="image" href="/assets/butterfly-main.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228b" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228c" />
 </head>
-<body>
+<body data-page="home">
   <!-- Thin Crystal Scroll Progress Hairline -->
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
@@ -22,7 +22,6 @@
     <div class="studio-caustic studio-caustic--a"></div>
     <div class="studio-caustic studio-caustic--b"></div>
 
-    <!-- Top-Left Sculpted Liquid-Glass Chrome Wave -->
     <svg class="glass-wave glass-wave--tl" viewBox="0 0 900 720" fill="none" preserveAspectRatio="xMinYMin slice">
       <defs>
         <linearGradient id="glass-tl-fill" x1="0" y1="0" x2="720" y2="540" gradientUnits="userSpaceOnUse">
@@ -50,7 +49,6 @@
       <path d="M-40,460 C70,390 120,305 180,225 C250,130 330,105 460,18" stroke="url(#glass-tl-rim)" stroke-width="2" stroke-linecap="round" opacity="0.82" />
     </svg>
 
-    <!-- Bottom-Right Sculpted Liquid-Glass Chrome Wave -->
     <svg class="glass-wave glass-wave--br" viewBox="0 0 960 760" fill="none" preserveAspectRatio="xMaxYMax slice">
       <defs>
         <linearGradient id="glass-br-fill" x1="960" y1="760" x2="220" y2="180" gradientUnits="userSpaceOnUse">
@@ -78,7 +76,6 @@
       <path d="M510,795 C615,690 710,590 815,480 C885,405 935,360 990,315" stroke="url(#glass-br-rim)" stroke-width="1.8" stroke-linecap="round" opacity="0.78" />
     </svg>
 
-    <!-- Diagonal Translucent Silk Glass Ribbons -->
     <svg class="silk-ribbons" viewBox="0 0 1600 900" fill="none" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="ribbon-main" x1="120" y1="820" x2="1480" y2="120" gradientUnits="userSpaceOnUse">
@@ -101,25 +98,20 @@
       <path class="ribbon-path ribbon-path--4" d="M240,680 C435,530 615,495 820,440 C1030,384 1190,260 1560,150" stroke="url(#ribbon-edge)" stroke-width="1.5" stroke-linecap="round" opacity="0.78" />
     </svg>
 
-    <!-- Distant Accent Butterflies (Behind Glass Cards for Real 3D Depth) -->
     <div class="b-fly b-fly--far1" id="bflyFar1">
       <div class="b-flap b-flap--fast"><img src="/assets/butterfly-accent.png" alt="" width="470" height="496" decoding="async" /></div>
     </div>
     <div class="b-fly b-fly--far2" id="bflyFar2">
       <div class="b-flap b-flap--mid"><img src="/assets/butterfly-accent.png" alt="" width="470" height="496" decoding="async" /></div>
     </div>
-
-    <!-- High-DPI Shimmering Dust & Sparkle Canvas -->
-    <canvas id="dust-canvas"></canvas>
   </div>
 
-  <!-- Layer 1: Living Foreground Butterflies (Glide IN FRONT OF & AROUND Glass Cards!) -->
+  <!-- Layer 1: Living Foreground Butterflies -->
   <div class="butterfly-foreground" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
         <div class="b-hero-wing-rig" id="bflyMainFlap">
           <img class="b-hero-img" src="/assets/butterfly-main.png" alt="" width="762" height="681" decoding="async" fetchpriority="high" />
-          <span class="b-sheen"></span>
         </div>
       </div>
     </div>
@@ -135,33 +127,29 @@
     </div>
   </div>
 
-  <!-- Layer 2: Pinned Razor-Sharp HTML Navigation -->
+  <!-- Brightened High-DPI Dust & Cursor Star Constellation Canvas (Above Cards, Click-Through!) -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-spacer" aria-hidden="true"></div>
-    <a class="brand" href="#top" aria-label="TOVENZA home">
+    <a class="brand" href="/" aria-label="TOVENZA home">
       <img class="brand-icon" src="/assets/tovenza-icon.svg" alt="" width="24" height="24" />
       <span class="brand-word">TOVENZA</span>
     </a>
     <div class="topbar-actions">
-      <button type="button" class="glass-pill glass-pill--login" id="openLogin" aria-haspopup="dialog" aria-controls="loginModal">
-        <span>Login</span>
-      </button>
+      <a class="glass-pill glass-pill--login" href="/login"><span>Login</span></a>
     </div>
   </header>
-
   <main>
-    <!-- Hero Viewport -->
     <section class="hero" id="top" aria-label="TOVENZA Hero">
       <div class="hero-cta-wrap">
-        <a class="glass-pill glass-pill--explore" href="#ethos">
+        <a class="glass-pill glass-pill--explore" href="/foundations">
           <span>Explore TOVENZA</span>
-          <span class="pill-arrow" aria-hidden="true">↓</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
         </a>
         <p class="scroll-hint" aria-hidden="true">Scroll to fly through</p>
       </div>
     </section>
 
-    <!-- Editorial Ethos Section (Butterfly glides to the right flank!) -->
     <section class="story-section ethos" id="ethos" aria-labelledby="ethos-title">
       <div class="glass-panel ethos-card reveal">
         <p class="eyebrow">India · Institutional Studio</p>
@@ -186,7 +174,6 @@
       </div>
     </section>
 
-    <!-- Horizons Liquid-Glass Cards (Butterfly sweeps across right → left!) -->
     <section class="story-section horizons" id="horizons" aria-labelledby="horizons-title">
       <div class="section-head reveal">
         <p class="eyebrow">Disciplines</p>
@@ -211,12 +198,11 @@
       </div>
     </section>
 
-    <!-- Closing CTA Band (Butterflies gather back overhead!) -->
     <section class="story-section closure" id="closure" aria-labelledby="closure-title">
       <div class="glass-panel closure-card reveal">
-        <p class="eyebrow">Private Access</p>
-        <h2 id="closure-title" class="section-title">Ready to step inside?</h2>
-        <p class="lede">Explore our Foundations architecture or reach out directly for invited correspondence.</p>
+        <p class="eyebrow">Architecture</p>
+        <h2 id="closure-title" class="section-title">Four Foundations.</h2>
+        <p class="lede">Discover the institutional principles guiding every TOVENZA discipline — Roots, Bearings, Becoming, and Legacy.</p>
         <div class="closure-actions">
           <a class="glass-pill glass-pill--explore" href="/foundations">
             <span>View Foundations</span>
@@ -229,8 +215,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Minimal Liquid-Glass Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -238,7 +222,9 @@
         <span>© 2026 TOVENZA</span>
       </div>
       <nav aria-label="Footer">
+        <a href="/">Home</a>
         <a href="/foundations">Foundations</a>
+        <a href="/login">Login</a>
         <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
@@ -247,30 +233,8 @@
     </div>
   </footer>
 
-  <!-- Liquid-Glass Member Login Modal -->
-  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true" hidden>
-    <div class="glass-panel modal-card">
-      <div class="modal-head">
-        <div>
-          <p class="eyebrow">Private Access</p>
-          <h2 id="loginTitle">Member Login</h2>
-        </div>
-        <button type="button" class="modal-close" id="closeLogin" aria-label="Close login modal">×</button>
-      </div>
-      <p class="modal-copy">Access is currently by invitation. Enter your email to request an access link.</p>
-      <form id="loginForm" class="modal-form">
-        <label class="sr-only" for="loginEmail">Email address</label>
-        <input class="modal-input" type="email" id="loginEmail" required autocomplete="email" placeholder="you@tovenza.in" />
-        <button class="glass-pill glass-pill--login modal-submit" type="submit">
-          <span>Continue</span>
-        </button>
-      </form>
-      <p class="modal-status" id="loginStatus" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228b" defer></script>
+  <script src="/js/studio.js?v=20261228c" defer></script>
 </body>
 </html>

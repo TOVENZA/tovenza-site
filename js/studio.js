@@ -1,7 +1,8 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pageType = document.body.dataset.page || "home";
 
 // =========================================================
-// 1. High-DPI Luminous Dust, Sparkle Trail & Cursor Shimmer
+// 1. Brightened High-DPI Dust & Luminous Star Cursor Trail
 // =========================================================
 const canvas = document.getElementById("dust-canvas");
 const ctx = canvas ? canvas.getContext("2d") : null;
@@ -14,20 +15,20 @@ let pointerX = 0, pointerY = 0;
 if (canvas && ctx) {
   let w = 0, h = 0, dpr = 1;
 
-  const particles = Array.from({ length: 84 }, (_, i) => {
+  const particles = Array.from({ length: 82 }, (_, i) => {
     const t = Math.random();
     return {
       baseX: t,
-      baseY: 0.9 - t * 0.72 + (Math.random() - 0.5) * 0.42,
-      r: 0.8 + Math.random() * 2.0,
+      baseY: 0.9 - t * 0.72 + (Math.random() - 0.5) * 0.44,
+      r: 0.9 + Math.random() * 2.1,
       depth: 0.25 + Math.random() * 1.0,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.0009 + Math.random() * 0.0016,
-      sparkle: i % 9 === 0
+      speed: 0.0009 + Math.random() * 0.0015,
+      sparkle: i % 8 === 0
     };
   });
 
-  const cursorSparkles = [];
+  const cursorStars = [];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -43,63 +44,99 @@ if (canvas && ctx) {
   window.addEventListener("pointermove", (e) => {
     pointerX = (e.clientX / Math.max(1, w) - 0.5) * 2;
     pointerY = (e.clientY / Math.max(1, h) - 0.5) * 2;
-    if (!reducedMotion && cursorSparkles.length < 28 && Math.random() < 0.45) {
-      cursorSparkles.push({
-        x: e.clientX + (Math.random() - 0.5) * 14,
-        y: e.clientY + (Math.random() - 0.5) * 14,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: -0.35 - Math.random() * 0.7,
-        size: 1.5 + Math.random() * 2.4,
-        life: 1
-      });
+
+    if (!reducedMotion && cursorStars.length < 54) {
+      // Spawn 1–2 bright luminous stars per move for a rich sparkling trail
+      const count = Math.random() < 0.42 ? 2 : 1;
+      for (let i = 0; i < count; i++) {
+        cursorStars.push({
+          x: e.clientX + (Math.random() - 0.5) * 20,
+          y: e.clientY + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 0.75,
+          vy: -0.45 - Math.random() * 0.85,
+          size: 2.2 + Math.random() * 3.2,
+          rot: (Math.random() - 0.5) * 0.5,
+          twinklePhase: Math.random() * Math.PI * 2,
+          life: 1
+        });
+      }
     }
   }, { passive: true });
 
-  function drawSparkle(x, y, s, alpha) {
+  function drawBrightStar(x, y, s, alpha, rot = 0, haloBoost = 1) {
     ctx.save();
     ctx.translate(x, y);
-    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.rotate(rot);
+
+    // Soft icy-blue + white luminous halo so stars pop clearly on pale glass!
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 3.4 * haloBoost);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.1)})`);
+    grad.addColorStop(0.28, `rgba(210, 238, 255, ${alpha * 0.72})`);
+    grad.addColorStop(0.62, `rgba(130, 185, 240, ${alpha * 0.28})`);
+    grad.addColorStop(1, "rgba(130, 185, 240, 0)");
+    ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.moveTo(0, -s * 2.4);
-    ctx.quadraticCurveTo(s * 0.25, -s * 0.25, s * 2.4, 0);
-    ctx.quadraticCurveTo(s * 0.25, s * 0.25, 0, s * 2.4);
-    ctx.quadraticCurveTo(-s * 0.25, s * 0.25, -s * 2.4, 0);
-    ctx.quadraticCurveTo(-s * 0.25, -s * 0.25, 0, -s * 2.4);
+    ctx.arc(0, 0, s * 3.4 * haloBoost, 0, Math.PI * 2);
     ctx.fill();
+
+    // Crisp elongated 4-point diamond star
+    const arm = s * 2.9;
+    const pinch = s * 0.28;
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
+    ctx.shadowColor = "rgba(120, 182, 245, 0.9)";
+    ctx.shadowBlur = s * 2.6;
+    ctx.beginPath();
+    ctx.moveTo(0, -arm);
+    ctx.quadraticCurveTo(pinch, -pinch, arm, 0);
+    ctx.quadraticCurveTo(pinch, pinch, 0, arm);
+    ctx.quadraticCurveTo(-pinch, pinch, -arm, 0);
+    ctx.quadraticCurveTo(-pinch, -pinch, 0, -arm);
+    ctx.fill();
+
+    // Bright pinpoint core for crystalline pop
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2)})`;
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.restore();
   }
 
   function renderDust(now) {
     ctx.clearRect(0, 0, w, h);
 
+    // Ambient floating dust & sparkles (subtle so cursor stars shine brightest)
     for (const p of particles) {
-      const driftX = reducedMotion ? 0 : Math.sin(now * p.speed + p.phase) * 18 + pointerX * -22 * p.depth;
-      const driftY = reducedMotion ? 0 : Math.cos(now * p.speed * 0.9 + p.phase) * 14 + pointerY * -16 * p.depth - scrollProgress * 220 * p.depth;
+      const driftX = reducedMotion ? 0 : Math.sin(now * p.speed + p.phase) * 18 + pointerX * -20 * p.depth;
+      const driftY = reducedMotion ? 0 : Math.cos(now * p.speed * 0.9 + p.phase) * 14 + pointerY * -14 * p.depth - scrollProgress * 220 * p.depth;
       const px = p.baseX * w + driftX;
       let py = (p.baseY * h + driftY) % h;
       if (py < 0) py += h;
-      const twinkle = 0.4 + 0.6 * Math.sin(now * 0.0022 + p.phase);
+      const twinkle = 0.42 + 0.58 * Math.sin(now * 0.0022 + p.phase);
 
       if (p.sparkle) {
-        drawSparkle(px, py, p.r * 1.45, twinkle * 0.9);
+        drawBrightStar(px, py, p.r * 1.25, twinkle * 0.85, 0, 0.85);
       } else {
-        ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.82})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.72})`;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    for (let i = cursorSparkles.length - 1; i >= 0; i--) {
-      const c = cursorSparkles[i];
+    // Brightened luminous cursor star trail
+    for (let i = cursorStars.length - 1; i >= 0; i--) {
+      const c = cursorStars[i];
       c.x += c.vx;
       c.y += c.vy;
-      c.life -= 0.024;
+      c.life -= 0.017;
       if (c.life <= 0) {
-        cursorSparkles.splice(i, 1);
+        cursorStars.splice(i, 1);
         continue;
       }
-      drawSparkle(c.x, c.y, c.size * c.life, c.life * 0.85);
+      const shimmer = 0.78 + 0.22 * Math.sin(now * 0.016 + c.twinklePhase);
+      drawBrightStar(c.x, c.y, c.size * (0.45 + c.life * 0.65), c.life * shimmer, c.rot + (1 - c.life) * 0.4, 1.15);
     }
 
     if (!reducedMotion) requestAnimationFrame(renderDust);
@@ -108,7 +145,7 @@ if (canvas && ctx) {
 }
 
 // =========================================================
-// 2. Living Wingbeat Engine (Accelerates Dynamically When You Scroll!)
+// 2. Living Wingbeat Engine (Velocity-Reactive Across All Pages)
 // =========================================================
 const scrollBar = document.getElementById("scrollBar");
 const mainFlap = document.getElementById("bflyMainFlap");
@@ -142,12 +179,10 @@ if (!reducedMotion) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
 
-    // Decay scroll velocity smoothly so wingbeats calm down after stopping
     scrollVelocity *= Math.pow(0.08, dt);
     const beatBoost = 1 + scrollVelocity * 1.35;
     wingPhase += dt * beatBoost;
 
-    // Main crystal butterfly: organic dual-harmonic breathing wingbeat + hover + sunlit sheen
     if (mainFlap) {
       const flap = Math.sin(wingPhase * 2.15);
       const lift = Math.cos(wingPhase * 2.15);
@@ -164,7 +199,6 @@ if (!reducedMotion) {
       }
     }
 
-    // Accent butterflies: lively independent flutter cycles
     for (const a of accentFlaps) {
       if (!a.el) continue;
       const f = Math.sin(wingPhase * a.freq + a.phase);
@@ -183,18 +217,22 @@ if (!reducedMotion) {
 }
 
 // =========================================================
-// 3. Whole-Page GSAP ScrollTrigger Flight Choreography!
+// 3. Page-Specific GSAP ScrollTrigger Butterfly Flight Paths
 // =========================================================
 if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 
-  // Set exact initial centered position for main crystal butterfly
-  gsap.set("#bflyMain", { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, rotation: 0 });
+  const isMobile = window.innerWidth <= 860;
+  const startPose = {
+    home:        { x: "0vw",  y: "0vh",   scale: 1,                     rotation: 0 },
+    foundations: { x: isMobile ? "22vw" : "30vw", y: isMobile ? "-26vh" : "-16vh", scale: isMobile ? 0.56 : 0.68, rotation: 12 },
+    login:       { x: isMobile ? "22vw" : "32vw", y: isMobile ? "-28vh" : "-4vh",  scale: isMobile ? 0.58 : 0.82, rotation: 10 },
+    info:        { x: isMobile ? "20vw" : "34vw", y: isMobile ? "-28vh" : "-10vh", scale: isMobile ? 0.52 : 0.72, rotation: 12 }
+  }[pageType] || { x: "0vw", y: "0vh", scale: 1, rotation: 0 };
+
+  gsap.set("#bflyMain", { xPercent: -50, yPercent: -50, ...startPose });
 
   if (!reducedMotion) {
-    const isMobile = window.innerWidth <= 860;
-
-    // Master continuous scroll flight timeline for the MAIN crystal butterfly
     const flight = gsap.timeline({
       scrollTrigger: {
         trigger: "body",
@@ -204,35 +242,28 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
       }
     });
 
-    // Act 1 → 2: Hero center → sweeps to right flank beside "Built to endure."
-    flight.to("#bflyMain", {
-      x: isMobile ? "22vw" : "31vw",
-      y: isMobile ? "-24vh" : "-2vh",
-      scale: isMobile ? 0.56 : 0.76,
-      rotation: 14,
-      ease: "power2.inOut",
-      duration: 0.34
-    })
-    // Act 2 → 3: Sweeps dramatically diagonally RIGHT → LEFT across the Horizons cards!
-    .to("#bflyMain", {
-      x: isMobile ? "-20vw" : "-32vw",
-      y: isMobile ? "14vh" : "4vh",
-      scale: isMobile ? 0.6 : 0.84,
-      rotation: -18,
-      ease: "power2.inOut",
-      duration: 0.36
-    })
-    // Act 3 → 4: Arcs smoothly back to center-top above "Ready to step inside?"
-    .to("#bflyMain", {
-      x: "0vw",
-      y: isMobile ? "-28vh" : "-24vh",
-      scale: isMobile ? 0.58 : 0.68,
-      rotation: 0,
-      ease: "power2.inOut",
-      duration: 0.3
-    });
+    if (pageType === "home") {
+      flight
+        .to("#bflyMain", { x: isMobile ? "22vw" : "31vw",  y: isMobile ? "-24vh" : "-2vh",  scale: isMobile ? 0.56 : 0.76, rotation: 14,  ease: "power2.inOut", duration: 0.34 })
+        .to("#bflyMain", { x: isMobile ? "-20vw" : "-32vw", y: isMobile ? "14vh" : "4vh",   scale: isMobile ? 0.6 : 0.84,  rotation: -18, ease: "power2.inOut", duration: 0.36 })
+        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-24vh", scale: isMobile ? 0.58 : 0.68, rotation: 0, ease: "power2.inOut", duration: 0.3 });
+    } else if (pageType === "foundations") {
+      // Escorts you side-to-side past all 4 alternating Foundations: 01 Roots → 02 Bearings → 03 Becoming → 04 Legacy → Closure!
+      flight
+        .to("#bflyMain", { x: isMobile ? "24vw" : "29vw",   y: isMobile ? "-10vh" : "2vh",   scale: isMobile ? 0.56 : 0.78, rotation: 14,  ease: "power2.inOut", duration: 0.2 })
+        .to("#bflyMain", { x: isMobile ? "-24vw" : "-29vw", y: isMobile ? "8vh" : "-2vh",    scale: isMobile ? 0.6 : 0.82,  rotation: -16, ease: "power2.inOut", duration: 0.22 })
+        .to("#bflyMain", { x: isMobile ? "24vw" : "29vw",   y: isMobile ? "-8vh" : "4vh",    scale: isMobile ? 0.58 : 0.8,  rotation: 16,  ease: "power2.inOut", duration: 0.22 })
+        .to("#bflyMain", { x: isMobile ? "-24vw" : "-29vw", y: isMobile ? "10vh" : "0vh",    scale: isMobile ? 0.6 : 0.82,  rotation: -14, ease: "power2.inOut", duration: 0.2 })
+        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-24vh", scale: isMobile ? 0.56 : 0.68, rotation: 0, ease: "power2.inOut", duration: 0.16 });
+    } else if (pageType === "login") {
+      flight
+        .to("#bflyMain", { x: isMobile ? "-22vw" : "-32vw", y: isMobile ? "14vh" : "-6vh",  scale: isMobile ? 0.54 : 0.76, rotation: -14, ease: "power2.inOut", duration: 0.55 })
+        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-24vh", scale: isMobile ? 0.56 : 0.66, rotation: 0, ease: "power2.inOut", duration: 0.45 });
+    } else {
+      flight
+        .to("#bflyMain", { x: isMobile ? "-18vw" : "-30vw", y: "6vh", scale: isMobile ? 0.52 : 0.68, rotation: -12, ease: "power2.inOut", duration: 1 });
+    }
 
-    // Independent whole-page flight arcs for EVERY accent butterfly!
     const paths = [
       { id: "#bflyFg1", x: ["0vw", "26vw", "64vw", "18vw"], y: ["0vh", "-26vh", "-10vh", "-34vh"], s: [1, 1.18, 0.9, 1.05] },
       { id: "#bflyFg2", x: ["0vw", "-10vw", "42vw", "6vw"], y: ["0vh", "-30vh", "-56vh", "-46vh"], s: [1, 1.1, 1.24, 0.92] },
@@ -243,42 +274,26 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 
     for (const p of paths) {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: "body",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.9
-        }
+        scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 }
       });
       tl.to(p.id, { x: p.x[1], y: p.y[1], scale: p.s[1], ease: "sine.inOut", duration: 0.34 })
         .to(p.id, { x: p.x[2], y: p.y[2], scale: p.s[2], ease: "sine.inOut", duration: 0.36 })
         .to(p.id, { x: p.x[3], y: p.y[3], scale: p.s[3], ease: "sine.inOut", duration: 0.3 });
     }
 
-    // Whole-page parallax on liquid-glass waves & diagonal silk ribbons!
     gsap.to(".glass-wave--tl", {
-      yPercent: -24,
-      xPercent: -10,
-      rotation: -5,
-      ease: "none",
+      yPercent: -24, xPercent: -10, rotation: -5, ease: "none",
       scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.0 }
     });
     gsap.to(".glass-wave--br", {
-      yPercent: 18,
-      xPercent: 10,
-      rotation: 5,
-      ease: "none",
+      yPercent: 18, xPercent: 10, rotation: 5, ease: "none",
       scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.0 }
     });
     gsap.to(".silk-ribbons", {
-      yPercent: -14,
-      scale: 1.08,
-      rotation: -3,
-      ease: "none",
+      yPercent: -14, scale: 1.08, rotation: -3, ease: "none",
       scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.85 }
     });
 
-    // Interactive 3D pointer tilt on the main butterfly (desktop)
     if (window.matchMedia("(pointer: fine)").matches) {
       const tiltEl = document.getElementById("bflyMainTilt");
       if (tiltEl) {
@@ -298,7 +313,6 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
       }
     }
 
-    // Smooth staggered editorial card reveals
     gsap.utils.toArray(".reveal").forEach((el, idx) => {
       gsap.from(el, {
         y: 42,
@@ -306,44 +320,19 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         duration: 0.9,
         delay: Math.min(idx % 3, 2) * 0.08,
         ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 86%",
-          once: true
-        }
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
       });
     });
   }
 }
 
 // =========================================================
-// 4. Accessible Member Login Modal
+// 4. Dedicated Login Page Form Handler
 // =========================================================
-const loginModal = document.getElementById("loginModal");
-const openLogin = document.getElementById("openLogin");
-const closeLogin = document.getElementById("closeLogin");
 const loginForm = document.getElementById("loginForm");
 const loginEmail = document.getElementById("loginEmail");
 const loginStatus = document.getElementById("loginStatus");
 
-function setModalOpen(open) {
-  if (!loginModal) return;
-  loginModal.hidden = !open;
-  loginModal.setAttribute("aria-hidden", String(!open));
-  if (open && loginEmail) loginEmail.focus();
-  else if (!open && openLogin) openLogin.focus();
-}
-
-if (openLogin) openLogin.addEventListener("click", () => setModalOpen(true));
-if (closeLogin) closeLogin.addEventListener("click", () => setModalOpen(false));
-if (loginModal) {
-  loginModal.addEventListener("click", (e) => {
-    if (e.target === loginModal) setModalOpen(false);
-  });
-}
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && loginModal && !loginModal.hidden) setModalOpen(false);
-});
 if (loginForm && loginEmail && loginStatus) {
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
