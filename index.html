@@ -4,19 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOVENZA — Built to endure</title>
-  <meta name="description" content="TOVENZA — India-headquartered institution built to endure across Career, Astrology, and Learning & Business." />
+  <meta name="description" content="TOVENZA — India-headquartered institution built to endure across four Foundations and three Horizons." />
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
   <meta name="theme-color" content="#eef3f7" />
   <link rel="preload" as="image" href="/assets/butterfly-main.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228c" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228d" />
 </head>
 <body data-page="home">
-  <!-- Thin Crystal Scroll Progress Hairline -->
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
-  <!-- Layer 0: Fixed Studio Backdrop (Mist, Liquid-Glass Chrome Waves, Silk Ribbons, Dust, Far Butterflies) -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-mist"></div>
     <div class="studio-caustic studio-caustic--a"></div>
@@ -106,7 +105,7 @@
     </div>
   </div>
 
-  <!-- Layer 1: Living Foreground Butterflies -->
+  <!-- Living Foreground Butterflies (framed in outer margins so body text stays razor-clear!) -->
   <div class="butterfly-foreground" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
@@ -127,7 +126,6 @@
     </div>
   </div>
 
-  <!-- Brightened High-DPI Dust & Cursor Star Constellation Canvas (Above Cards, Click-Through!) -->
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-spacer" aria-hidden="true"></div>
@@ -150,21 +148,52 @@
       </div>
     </section>
 
-    <section class="story-section ethos" id="ethos" aria-labelledby="ethos-title">
-      <div class="glass-panel ethos-card reveal">
-        <p class="eyebrow">India · Institutional Studio</p>
-        <h1 id="ethos-title" class="display-title">Built to endure.</h1>
-        <p class="lede">
-          Precision, restraint, and permanence across disciplines designed to compound over decades — crafted in clarity, not noise.
-        </p>
+    <!-- PRIMARY SLOT: The Four Foundations (front and center, right after the hero!) -->
+    <section class="story-section foundations-prime" id="foundations" aria-labelledby="foundations-prime-title">
+      <div class="glass-panel foundations-prime-panel reveal">
+        <div class="panel-header">
+          <p class="eyebrow">India · Institutional Architecture</p>
+          <h1 id="foundations-prime-title" class="display-title">Four <em>Foundations.</em></h1>
+          <p class="lede">
+            Precision, restraint, and permanence across four pillars — built to <em>endure</em> and compound over decades.
+          </p>
+        </div>
+
+        <div class="foundations-mini-grid">
+          <a class="foundation-mini" href="/foundations#roots">
+            <span class="mini-roman">I</span>
+            <h3 class="mini-title">Roots</h3>
+            <p class="mini-sub">Origin · Identity · Clarity</p>
+            <p class="mini-copy">Know your exact ground — auditing capabilities, values, and real-world context before choosing direction.</p>
+          </a>
+          <a class="foundation-mini" href="/foundations#bearings">
+            <span class="mini-roman">II</span>
+            <h3 class="mini-title">Bearings</h3>
+            <p class="mini-sub">Direction · Judgment · Precision</p>
+            <p class="mini-copy">Disciplined choice over noise — evaluating trade-offs and priorities built to hold under pressure.</p>
+          </a>
+          <a class="foundation-mini" href="/foundations#becoming">
+            <span class="mini-roman">III</span>
+            <h3 class="mini-title">Becoming</h3>
+            <p class="mini-sub">Capability · Evolution · Execution</p>
+            <p class="mini-copy">Durable competence through stronger systems, sharper capability, and deliberate execution.</p>
+          </a>
+          <a class="foundation-mini" href="/foundations#legacy">
+            <span class="mini-roman">IV</span>
+            <h3 class="mini-title">Legacy</h3>
+            <p class="mini-sub">Continuity · Stewardship · Endurance</p>
+            <p class="mini-copy">Governance, relationships, and decisions designed to compound trust long after today.</p>
+          </a>
+        </div>
+
         <div class="ethos-metrics">
-          <div class="metric">
-            <span class="metric-num">03</span>
-            <span class="metric-label">Core Horizons</span>
-          </div>
           <div class="metric">
             <span class="metric-num">04</span>
             <span class="metric-label">Foundations</span>
+          </div>
+          <div class="metric">
+            <span class="metric-num">03</span>
+            <span class="metric-label">Core Horizons</span>
           </div>
           <div class="metric">
             <span class="metric-num">2026</span>
@@ -174,38 +203,40 @@
       </div>
     </section>
 
+    <!-- Horizons -->
     <section class="story-section horizons" id="horizons" aria-labelledby="horizons-title">
       <div class="section-head reveal">
         <p class="eyebrow">Disciplines</p>
-        <h2 id="horizons-title" class="section-title">Horizons</h2>
+        <h2 id="horizons-title" class="section-title">Three <em>Horizons</em></h2>
       </div>
       <div class="horizon-grid">
         <article class="glass-panel horizon-card reveal">
-          <span class="card-index">01</span>
+          <span class="card-index">I</span>
           <h3>Career</h3>
           <p>Compare your skills with a target role and chart decisive, measurable next steps.</p>
         </article>
         <article class="glass-panel horizon-card reveal">
-          <span class="card-index">02</span>
+          <span class="card-index">II</span>
           <h3>Astrology</h3>
           <p>Structured Vedic diagnostics and illustrative birth-chart clarity, engineered with mathematical rigor.</p>
         </article>
         <article class="glass-panel horizon-card reveal">
-          <span class="card-index">03</span>
+          <span class="card-index">III</span>
           <h3>Learning &amp; Business</h3>
           <p>Guided skill pathways and focused practice frameworks designed for enduring capability.</p>
         </article>
       </div>
     </section>
 
+    <!-- Closing Band -->
     <section class="story-section closure" id="closure" aria-labelledby="closure-title">
       <div class="glass-panel closure-card reveal">
-        <p class="eyebrow">Architecture</p>
-        <h2 id="closure-title" class="section-title">Four Foundations.</h2>
-        <p class="lede">Discover the institutional principles guiding every TOVENZA discipline — Roots, Bearings, Becoming, and Legacy.</p>
+        <p class="eyebrow">Private Access</p>
+        <h2 id="closure-title" class="section-title">Built to <em>endure.</em></h2>
+        <p class="lede">Step through each Foundation in full editorial detail, or request invited access to our private desk.</p>
         <div class="closure-actions">
           <a class="glass-pill glass-pill--explore" href="/foundations">
-            <span>View Foundations</span>
+            <span>Enter the Foundations</span>
             <span class="pill-arrow" aria-hidden="true">→</span>
           </a>
           <a class="glass-pill glass-pill--light" href="/contact">
@@ -235,6 +266,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228c" defer></script>
+  <script src="/js/studio.js?v=20261228d" defer></script>
 </body>
 </html>

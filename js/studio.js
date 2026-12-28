@@ -244,9 +244,9 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 
     if (pageType === "home") {
       flight
-        .to("#bflyMain", { x: isMobile ? "22vw" : "31vw",  y: isMobile ? "-24vh" : "-2vh",  scale: isMobile ? 0.56 : 0.76, rotation: 14,  ease: "power2.inOut", duration: 0.34 })
-        .to("#bflyMain", { x: isMobile ? "-20vw" : "-32vw", y: isMobile ? "14vh" : "4vh",   scale: isMobile ? 0.6 : 0.84,  rotation: -18, ease: "power2.inOut", duration: 0.36 })
-        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-24vh", scale: isMobile ? 0.58 : 0.68, rotation: 0, ease: "power2.inOut", duration: 0.3 });
+        .to("#bflyMain", { x: isMobile ? "22vw" : "39vw",  y: isMobile ? "-28vh" : "-6vh",  scale: isMobile ? 0.5 : 0.64,  rotation: 14,  ease: "power2.inOut", duration: 0.34 })
+        .to("#bflyMain", { x: isMobile ? "-22vw" : "-39vw", y: isMobile ? "14vh" : "2vh",   scale: isMobile ? 0.54 : 0.7,  rotation: -18, ease: "power2.inOut", duration: 0.36 })
+        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-28vh", scale: isMobile ? 0.52 : 0.62, rotation: 0, ease: "power2.inOut", duration: 0.3 });
     } else if (pageType === "foundations") {
       // Escorts you side-to-side past all 4 alternating Foundations: 01 Roots → 02 Bearings → 03 Becoming → 04 Legacy → Closure!
       flight
@@ -265,11 +265,11 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
     }
 
     const paths = [
-      { id: "#bflyFg1", x: ["0vw", "26vw", "64vw", "18vw"], y: ["0vh", "-26vh", "-10vh", "-34vh"], s: [1, 1.18, 0.9, 1.05] },
-      { id: "#bflyFg2", x: ["0vw", "-10vw", "42vw", "6vw"], y: ["0vh", "-30vh", "-56vh", "-46vh"], s: [1, 1.1, 1.24, 0.92] },
-      { id: "#bflyFg3", x: ["0vw", "-24vw", "-58vw", "-12vw"], y: ["0vh", "-18vh", "-42vh", "-32vh"], s: [1, 0.92, 1.16, 1.0] },
-      { id: "#bflyFar1", x: ["0vw", "34vw", "12vw", "28vw"], y: ["0vh", "22vh", "-12vh", "6vh"], s: [1, 0.85, 1.1, 0.95] },
-      { id: "#bflyFar2", x: ["0vw", "-28vw", "-48vw", "-16vw"], y: ["0vh", "28vh", "12vh", "-8vh"], s: [1, 1.05, 0.88, 0.95] }
+      { id: "#bflyFg1", x: ["0vw", "6vw", "12vw", "4vw"], y: ["0vh", "-26vh", "-14vh", "-34vh"], s: [1, 1.08, 0.9, 1.0] },
+      { id: "#bflyFg2", x: ["0vw", "-4vw", "8vw", "2vw"], y: ["0vh", "-28vh", "-52vh", "-42vh"], s: [1, 1.04, 1.12, 0.92] },
+      { id: "#bflyFg3", x: ["0vw", "-6vw", "-12vw", "-4vw"], y: ["0vh", "-18vh", "-42vh", "-30vh"], s: [1, 0.92, 1.08, 0.98] },
+      { id: "#bflyFar1", x: ["0vw", "14vw", "6vw", "10vw"], y: ["0vh", "22vh", "-10vh", "6vh"], s: [1, 0.86, 1.06, 0.94] },
+      { id: "#bflyFar2", x: ["0vw", "-10vw", "-16vw", "-6vw"], y: ["0vh", "28vh", "12vh", "-8vh"], s: [1, 1.04, 0.88, 0.94] }
     ];
 
     for (const p of paths) {

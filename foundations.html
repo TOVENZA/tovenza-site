@@ -9,14 +9,13 @@
   <meta name="theme-color" content="#eef3f7" />
   <link rel="preload" as="image" href="/assets/butterfly-main.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228c" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228d" />
 </head>
 <body data-page="foundations">
-  <!-- Thin Crystal Scroll Progress Hairline -->
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
-  <!-- Layer 0: Fixed Studio Backdrop (Mist, Liquid-Glass Chrome Waves, Silk Ribbons, Dust, Far Butterflies) -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-mist"></div>
     <div class="studio-caustic studio-caustic--a"></div>
@@ -106,7 +105,7 @@
     </div>
   </div>
 
-  <!-- Layer 1: Living Foreground Butterflies -->
+  <!-- Living Foreground Butterflies (framed in outer margins so body text stays razor-clear!) -->
   <div class="butterfly-foreground" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
@@ -127,7 +126,6 @@
     </div>
   </div>
 
-  <!-- Brightened High-DPI Dust & Cursor Star Constellation Canvas (Above Cards, Click-Through!) -->
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-spacer" aria-hidden="true"></div>
@@ -143,13 +141,13 @@
     <section class="page-hero" id="top" aria-labelledby="foundations-hero-title">
       <div class="glass-panel page-hero-card reveal">
         <p class="eyebrow">Institutional Architecture · IV Pillars</p>
-        <h1 id="foundations-hero-title" class="display-title">The Four Foundations</h1>
+        <h1 id="foundations-hero-title" class="display-title">The Four <em>Foundations</em></h1>
         <p class="lede">Every TOVENZA discipline stands on four enduring principles. Scroll to follow the crystal journey through each pillar.</p>
         <div class="foundation-jump-pills">
-          <a class="jump-pill" href="#roots">01 Roots</a>
-          <a class="jump-pill" href="#bearings">02 Bearings</a>
-          <a class="jump-pill" href="#becoming">03 Becoming</a>
-          <a class="jump-pill" href="#legacy">04 Legacy</a>
+          <a class="jump-pill" href="#roots">I · Roots</a>
+          <a class="jump-pill" href="#bearings">II · Bearings</a>
+          <a class="jump-pill" href="#becoming">III · Becoming</a>
+          <a class="jump-pill" href="#legacy">IV · Legacy</a>
         </div>
       </div>
     </section>
@@ -157,10 +155,11 @@
     <section class="story-section foundation-step foundation-step--left" id="roots" aria-labelledby="roots-title">
       <article class="glass-panel foundation-card reveal">
         <div class="foundation-meta">
-          <span class="card-index">01 / IV</span>
+          <span class="card-index">I</span>
+          <span class="foundation-divider" aria-hidden="true"></span>
           <span class="foundation-sub">Origin · Identity · Clarity</span>
         </div>
-        <h2 id="roots-title" class="foundation-title">ROOTS</h2>
+        <h2 id="roots-title" class="foundation-title">Roots</h2>
         <p class="lede">Before choosing a direction, an individual or institution must audit its true starting point — capabilities, values, constraints, and real-world context. At TOVENZA, we replace assumption with diagnostic clarity, ensuring every strategy is anchored in substance rather than surface appearances.</p>
         <div class="principle-box">
           <span class="principle-label">Core Principle</span>
@@ -172,10 +171,11 @@
     <section class="story-section foundation-step foundation-step--right" id="bearings" aria-labelledby="bearings-title">
       <article class="glass-panel foundation-card reveal">
         <div class="foundation-meta">
-          <span class="card-index">02 / IV</span>
+          <span class="card-index">II</span>
+          <span class="foundation-divider" aria-hidden="true"></span>
           <span class="foundation-sub">Direction · Judgment · Precision</span>
         </div>
-        <h2 id="bearings-title" class="foundation-title">BEARINGS</h2>
+        <h2 id="bearings-title" class="foundation-title">Bearings</h2>
         <p class="lede">Clarity of origin must translate into disciplined choice. In complex personal and commercial environments, the right path is rarely the loudest or fastest. We evaluate trade-offs, anticipate second-order consequences, and establish strategic priorities built to hold under pressure.</p>
         <div class="principle-box">
           <span class="principle-label">Core Principle</span>
@@ -187,10 +187,11 @@
     <section class="story-section foundation-step foundation-step--left" id="becoming" aria-labelledby="becoming-title">
       <article class="glass-panel foundation-card reveal">
         <div class="foundation-meta">
-          <span class="card-index">03 / IV</span>
+          <span class="card-index">III</span>
+          <span class="foundation-divider" aria-hidden="true"></span>
           <span class="foundation-sub">Capability · Evolution · Execution</span>
         </div>
-        <h2 id="becoming-title" class="foundation-title">BECOMING</h2>
+        <h2 id="becoming-title" class="foundation-title">Becoming</h2>
         <p class="lede">Awareness and direction require disciplined execution. Growth is engineered through stronger systems, sharper human capability, and the agility to evolve as markets and life stages shift — building durable competence rather than temporary momentum.</p>
         <div class="principle-box">
           <span class="principle-label">Core Principle</span>
@@ -202,10 +203,11 @@
     <section class="story-section foundation-step foundation-step--right" id="legacy" aria-labelledby="legacy-title">
       <article class="glass-panel foundation-card reveal">
         <div class="foundation-meta">
-          <span class="card-index">04 / IV</span>
+          <span class="card-index">IV</span>
+          <span class="foundation-divider" aria-hidden="true"></span>
           <span class="foundation-sub">Continuity · Stewardship · Endurance</span>
         </div>
-        <h2 id="legacy-title" class="foundation-title">LEGACY</h2>
+        <h2 id="legacy-title" class="foundation-title">Legacy</h2>
         <p class="lede">The final measure of any enterprise or career is what remains valuable long after the initial transaction. We design governance, relationships, and assets with institutional stewardship — ensuring today’s decisions create compounding trust for years ahead.</p>
         <div class="principle-box">
           <span class="principle-label">Core Principle</span>
@@ -217,7 +219,7 @@
     <section class="story-section closure" id="closure" aria-labelledby="f-closure-title">
       <div class="glass-panel closure-card reveal">
         <p class="eyebrow">Continue Exploring</p>
-        <h2 id="f-closure-title" class="section-title">Built from the ground up.</h2>
+        <h2 id="f-closure-title" class="section-title">Crafted in clarity, <em>not noise.</em></h2>
         <p class="lede">Return to the TOVENZA Horizons or request invited private access.</p>
         <div class="closure-actions">
           <a class="glass-pill glass-pill--explore" href="/#horizons">
@@ -251,6 +253,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228c" defer></script>
+  <script src="/js/studio.js?v=20261228d" defer></script>
 </body>
 </html>

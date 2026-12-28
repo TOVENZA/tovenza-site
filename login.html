@@ -9,14 +9,13 @@
   <meta name="theme-color" content="#eef3f7" />
   <link rel="preload" as="image" href="/assets/butterfly-main.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228c" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228d" />
 </head>
 <body data-page="login">
-  <!-- Thin Crystal Scroll Progress Hairline -->
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
-  <!-- Layer 0: Fixed Studio Backdrop (Mist, Liquid-Glass Chrome Waves, Silk Ribbons, Dust, Far Butterflies) -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-mist"></div>
     <div class="studio-caustic studio-caustic--a"></div>
@@ -106,7 +105,7 @@
     </div>
   </div>
 
-  <!-- Layer 1: Living Foreground Butterflies -->
+  <!-- Living Foreground Butterflies (framed in outer margins so body text stays razor-clear!) -->
   <div class="butterfly-foreground" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
@@ -127,7 +126,6 @@
     </div>
   </div>
 
-  <!-- Brightened High-DPI Dust & Cursor Star Constellation Canvas (Above Cards, Click-Through!) -->
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-spacer" aria-hidden="true"></div>
@@ -143,7 +141,7 @@
     <section class="auth-stage" id="top" aria-labelledby="login-title">
       <div class="glass-panel auth-card reveal">
         <p class="eyebrow">Private Access</p>
-        <h1 id="login-title" class="display-title auth-title">Member Login</h1>
+        <h1 id="login-title" class="display-title auth-title">Member <em>Login</em></h1>
         <p class="lede auth-copy">Access is currently by invitation. Enter your email to request a private access link.</p>
         <form id="loginForm" class="modal-form">
           <label class="field-label" for="loginEmail">Email address</label>
@@ -164,7 +162,7 @@
     <section class="story-section closure auth-note-section" aria-labelledby="auth-note-title">
       <div class="glass-panel closure-card reveal">
         <p class="eyebrow">Institutional Standard</p>
-        <h2 id="auth-note-title" class="section-title">Calm, private, enduring.</h2>
+        <h2 id="auth-note-title" class="section-title">Calm, private, <em>enduring.</em></h2>
         <p class="lede">Every member workspace is protected under invite-only access and strict zero-tracking standards.</p>
         <div class="closure-actions">
           <a class="glass-pill glass-pill--light" href="/privacy"><span>Privacy Notice</span></a>
@@ -193,6 +191,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228c" defer></script>
+  <script src="/js/studio.js?v=20261228d" defer></script>
 </body>
 </html>

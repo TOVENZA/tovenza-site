@@ -9,14 +9,13 @@
   <meta name="theme-color" content="#eef3f7" />
   <link rel="preload" as="image" href="/assets/butterfly-main.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228c" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228d" />
 </head>
 <body data-page="info">
-  <!-- Thin Crystal Scroll Progress Hairline -->
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
-  <!-- Layer 0: Fixed Studio Backdrop (Mist, Liquid-Glass Chrome Waves, Silk Ribbons, Dust, Far Butterflies) -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-mist"></div>
     <div class="studio-caustic studio-caustic--a"></div>
@@ -106,7 +105,7 @@
     </div>
   </div>
 
-  <!-- Layer 1: Living Foreground Butterflies -->
+  <!-- Living Foreground Butterflies (framed in outer margins so body text stays razor-clear!) -->
   <div class="butterfly-foreground" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
@@ -127,7 +126,6 @@
     </div>
   </div>
 
-  <!-- Brightened High-DPI Dust & Cursor Star Constellation Canvas (Above Cards, Click-Through!) -->
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-spacer" aria-hidden="true"></div>
@@ -143,7 +141,7 @@
     <section class="story-section info-section" id="top" aria-labelledby="terms-title">
       <article class="glass-panel info-card reveal">
         <p class="eyebrow">Website Terms</p>
-        <h1 id="terms-title" class="display-title">Terms of Use</h1>
+        <h1 id="terms-title" class="display-title">Terms of <em>Use</em></h1>
         <p class="lede">By accessing or using this website, you agree to these Terms of Use.</p>
         <div class="info-block">
           <h2>Informational scope</h2>
@@ -183,6 +181,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/studio.js?v=20261228c" defer></script>
+  <script src="/js/studio.js?v=20261228d" defer></script>
 </body>
 </html>
