@@ -24,7 +24,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228h" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228i" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="info">
@@ -185,15 +185,47 @@
   </header>
   <main id="main-content">
     <section class="story-section info-section" id="top" data-chapter="00" data-label="Desk" aria-labelledby="contact-title">
-      <article class="glass-panel info-card">
-        <p class="eyebrow k-reveal"><span>Enquiries</span></p>
+      <article class="glass-panel info-card specular-card">
+        <p class="eyebrow k-reveal"><span>Direct Desk · India</span></p>
         <h1 id="contact-title" class="display-title k-reveal"><span>Contact <em>TOVENZA</em></span></h1>
-        <p class="lede">For general enquiries, partnerships, or institutional correspondence, write directly to our desk.</p>
+        <p class="lede">For general enquiries, partnerships, media, or institutional correspondence, write directly to <strong>support@tovenza.in</strong> or compose your note below.</p>
+        <form id="contactForm" class="modal-form contact-form" data-mailto-subject="TOVENZA Desk Enquiry">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="field-label" for="contactName">Your name</label>
+              <input class="modal-input" type="text" id="contactName" required maxlength="100" autocomplete="name" placeholder="Full name" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="contactEmail">Email address</label>
+              <input class="modal-input" type="email" id="contactEmail" required maxlength="254" autocomplete="email" placeholder="you@domain.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="contactTopic">Topic</label>
+            <select class="modal-input modal-select" id="contactTopic">
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Media / Press">Media / Press</option>
+              <option value="Privacy / DPDP Request">Privacy / DPDP Request</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="contactMessage">Message</label>
+            <textarea class="modal-input modal-textarea" id="contactMessage" required rows="4" maxlength="1500" placeholder="How can our desk help?"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="glass-pill glass-pill--explore modal-submit magnetic" type="submit">
+              <span>Compose Email</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="glass-pill glass-pill--ghost copy-btn" type="button" data-copy-form="contactForm">
+              <span>Copy Message</span>
+            </button>
+          </div>
+        </form>
+        <p class="modal-status" id="contactStatus" role="status" aria-live="polite"></p>
         <div class="contact-pill-row">
-          <a class="glass-pill glass-pill--explore magnetic" href="mailto:support@tovenza.in">
-            <span>support@tovenza.in</span>
-            <span class="pill-arrow" aria-hidden="true">→</span>
-          </a>
+          <a class="glass-pill glass-pill--ghost magnetic" href="mailto:support@tovenza.in"><span>support@tovenza.in</span></a>
           <a class="glass-pill glass-pill--ghost magnetic" href="/foundations"><span>Explore Foundations</span></a>
         </div>
       </article>
@@ -219,9 +251,9 @@
 
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228h" defer></script>
-  <script src="/js/audio.js?v=20261228h" defer></script>
-  <script src="/js/artifacts.js?v=20261228h" defer></script>
-  <script src="/js/studio.js?v=20261228h" defer></script>
+  <script src="/js/shader.js?v=20261228i" defer></script>
+  <script src="/js/audio.js?v=20261228i" defer></script>
+  <script src="/js/artifacts.js?v=20261228i" defer></script>
+  <script src="/js/studio.js?v=20261228i" defer></script>
 </body>
 </html>

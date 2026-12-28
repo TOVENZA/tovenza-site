@@ -483,15 +483,46 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
   layout();
 });
 
-// Login form handler
-const loginForm = document.getElementById("loginForm");
-const loginEmail = document.getElementById("loginEmail");
-const loginStatus = document.getElementById("loginStatus");
-if (loginForm && loginEmail && loginStatus) {
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = loginEmail.value.trim();
-    loginStatus.textContent = `Access is invite-only right now. Please write to support@tovenza.in from ${email} to request entry.`;
-    loginForm.reset();
+// Real Private Access & Contact Form Handlers (validated mailto compose + 1-click copy, zero fake submissions!)
+function composeFormBody(form) {
+  const lines = [];
+  form.querySelectorAll("input, select, textarea").forEach((el) => {
+    const val = (el.value || "").trim();
+    if (!val) return;
+    const label = form.querySelector(`label[for="${el.id}"]`)?.textContent?.replace("(optional)", "").trim() || el.id;
+    lines.push(`${label}: ${val}`);
   });
+  return lines.join("\n");
+}
+
+for (const cfg of [
+  { formId: "accessForm", statusId: "accessStatus" },
+  { formId: "contactForm", statusId: "contactStatus" }
+]) {
+  const form = document.getElementById(cfg.formId);
+  const status = document.getElementById(cfg.statusId);
+  if (!form || !status) continue;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const subject = encodeURIComponent(form.dataset.mailtoSubject || "TOVENZA Enquiry");
+    const body = encodeURIComponent(composeFormBody(form));
+    const mailtoUrl = `mailto:support@tovenza.in?subject=${subject}&body=${body}`;
+    status.textContent = "Opening your email client addressed to support@tovenza.in… If it doesn't open, tap Copy Text and email us directly.";
+    window.location.href = mailtoUrl;
+  });
+
+  const copyBtn = form.querySelector(`[data-copy-form="${cfg.formId}"]`);
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = `To: support@tovenza.in\nSubject: ${form.dataset.mailtoSubject || "TOVENZA Enquiry"}\n\n${composeFormBody(form)}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied! Paste it into any email to support@tovenza.in.";
+      } catch {
+        status.textContent = "Please select and email your details directly to support@tovenza.in.";
+      }
+    });
+  }
 }

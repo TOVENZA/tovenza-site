@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Login — TOVENZA</title>
-  <meta name="description" content="Private invited access for TOVENZA members." />
+  <title>Private Access & Member Login — TOVENZA</title>
+  <meta name="description" content="Request invited private access to TOVENZA across Career, Astrology, and Learning & Business." />
   <link rel="canonical" href="https://tovenza.in/login" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TOVENZA" />
-  <meta property="og:title" content="Member Login — TOVENZA" />
-  <meta property="og:description" content="Private invited access for TOVENZA members." />
+  <meta property="og:title" content="Private Access & Member Login — TOVENZA" />
+  <meta property="og:description" content="Request invited private access to TOVENZA across Career, Astrology, and Learning & Business." />
   <meta property="og:url" content="https://tovenza.in/login" />
   <meta property="og:image" content="https://tovenza.in/assets/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Member Login — TOVENZA" />
-  <meta name="twitter:description" content="Private invited access for TOVENZA members." />
+  <meta name="twitter:title" content="Private Access & Member Login — TOVENZA" />
+  <meta name="twitter:description" content="Request invited private access to TOVENZA across Career, Astrology, and Learning & Business." />
   <meta name="twitter:image" content="https://tovenza.in/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228h" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228i" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="login">
@@ -185,22 +185,49 @@
   </header>
   <main id="main-content">
     <section class="auth-stage" id="top" data-chapter="00" data-label="Access" aria-labelledby="login-title">
-      <div class="glass-panel auth-card specular-card">
-        <p class="eyebrow k-reveal"><span>Private Access</span></p>
-        <h1 id="login-title" class="display-title auth-title k-reveal"><span>Member <em>Login</em></span></h1>
-        <p class="lede auth-copy">Access is currently by invitation. Enter your email to request a private access link.</p>
-        <form id="loginForm" class="modal-form">
-          <label class="field-label" for="loginEmail">Email address</label>
-          <input class="modal-input" type="email" id="loginEmail" required autocomplete="email" placeholder="you@tovenza.in" />
-          <button class="glass-pill glass-pill--login modal-submit magnetic" type="submit">
-            <span>Continue</span>
-            <span class="pill-arrow" aria-hidden="true">→</span>
-          </button>
+      <div class="glass-panel auth-card auth-card--wide specular-card">
+        <p class="eyebrow k-reveal"><span>Private Access · Invite-Only</span></p>
+        <h1 id="login-title" class="display-title auth-title k-reveal"><span>Request <em>Access.</em></span></h1>
+        <p class="lede auth-copy">Member workspaces open by invitation. Submit your details below to prepare a direct request to <strong>support@tovenza.in</strong> — reviewed personally by our desk.</p>
+        <form id="accessForm" class="modal-form" data-mailto-subject="TOVENZA Private Access Request">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="field-label" for="accessName">Full name</label>
+              <input class="modal-input" type="text" id="accessName" required maxlength="100" autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="accessEmail">Email address</label>
+              <input class="modal-input" type="email" id="accessEmail" required maxlength="254" autocomplete="email" placeholder="you@domain.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="accessHorizon">Primary interest</label>
+            <select class="modal-input modal-select" id="accessHorizon">
+              <option value="Career">Career — Role clarity &amp; skill alignment</option>
+              <option value="Astrology">Astrology — Structured Vedic diagnostics</option>
+              <option value="Learning &amp; Business">Learning &amp; Business — Enduring capability</option>
+              <option value="General / Partnership">General / Partnership</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="accessNote">Brief context <span class="label-opt">(optional)</span></label>
+            <textarea class="modal-input modal-textarea" id="accessNote" rows="3" maxlength="800" placeholder="What are you hoping to explore with TOVENZA?"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="glass-pill glass-pill--login modal-submit magnetic" type="submit">
+              <span>Send Access Request</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="glass-pill glass-pill--ghost copy-btn" type="button" data-copy-form="accessForm">
+              <span>Copy Text</span>
+            </button>
+          </div>
         </form>
-        <p class="modal-status" id="loginStatus" role="status" aria-live="polite"></p>
+        <p class="modal-status" id="accessStatus" role="status" aria-live="polite"></p>
+        <p class="form-honest-note">Opens your email client addressed to support@tovenza.in — zero hidden trackers or third-party data storage. Already invited? Email our desk directly for your cohort link.</p>
         <div class="auth-links">
           <a href="/foundations">Explore the 4 Foundations</a>
-          <a href="/contact">Request Access</a>
+          <a href="/contact">General Correspondence</a>
         </div>
       </div>
     </section>
@@ -237,9 +264,9 @@
 
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228h" defer></script>
-  <script src="/js/audio.js?v=20261228h" defer></script>
-  <script src="/js/artifacts.js?v=20261228h" defer></script>
-  <script src="/js/studio.js?v=20261228h" defer></script>
+  <script src="/js/shader.js?v=20261228i" defer></script>
+  <script src="/js/audio.js?v=20261228i" defer></script>
+  <script src="/js/artifacts.js?v=20261228i" defer></script>
+  <script src="/js/studio.js?v=20261228i" defer></script>
 </body>
 </html>

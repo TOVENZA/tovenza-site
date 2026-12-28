@@ -492,6 +492,14 @@ main { position: relative; z-index: 10; }
   line-height: 1.05;
 }
 .hero-statement em { font-style: italic; color: var(--em-color); }
+.hero-sub {
+  margin: 12px auto 0;
+  max-width: 48ch;
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
 .hero-cta-wrap { position: relative; z-index: 24; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .scroll-hint { font-size: 9.5px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-muted); }
 
@@ -682,6 +690,37 @@ main { position: relative; z-index: 10; }
 .astro-dial { width: 124px; height: 124px; flex-shrink: 0; color: var(--ink); }
 .astro-meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
 .learn-svg { width: 100%; height: 82px; color: var(--ink); }
+
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 640px;
+  margin: 28px auto 34px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.trust-item { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.trust-k { font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); }
+.trust-v { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
+
+.auth-card--wide { max-width: 600px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 7px; }
+.label-opt { text-transform: none; letter-spacing: 0.04em; opacity: 0.72; }
+.modal-select { appearance: none; -webkit-appearance: none; }
+.modal-select option { background: #0e1628; color: #f5f7fc; }
+.modal-textarea { height: auto; padding: 14px 16px; resize: vertical; line-height: 1.55; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.form-actions .modal-submit { flex: 1 1 220px; width: auto; margin-top: 0; }
+.copy-btn { height: 48px; padding: 0 22px; }
+.form-honest-note { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--ink-muted); }
+.contact-form { margin-top: 26px; }
+@media (max-width: 680px) {
+  .form-row, .trust-strip { grid-template-columns: 1fr; }
+}
 
 .closure-card { position: relative; text-align: center; padding: clamp(46px, 7vw, 80px) clamp(24px, 5vw, 56px); display: flex; flex-direction: column; align-items: center; }
 .closure-card .lede { margin-bottom: 30px; }
