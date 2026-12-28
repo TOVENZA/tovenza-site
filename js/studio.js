@@ -9,25 +9,25 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const mixRgb = (c1, c2, t) => `rgb(${(lerp(c1[0], c2[0], t)) | 0}, ${(lerp(c1[1], c2[1], t)) | 0}, ${(lerp(c1[2], c2[2], t)) | 0})`;
 const mixRgba = (c1, c2, t, a1, a2) => `rgba(${(lerp(c1[0], c2[0], t)) | 0}, ${(lerp(c1[1], c2[1], t)) | 0}, ${(lerp(c1[2], c2[2], t)) | 0}, ${lerp(a1, a2, t).toFixed(3)})`;
 
-// Decisive High-Contrast Chapters — NO washed-out muddy middle grey!
+// Tier 1 Museum-Editorial Chapters — Pitch Obsidian -> Smoked Charcoal -> Warm Gallery Alabaster
 const chapterStops = {
   home: [
-    [0.0,  [5, 7, 13],      0.0],   // Hero: Midnight Obsidian
-    [0.36, [10, 18, 36],    0.0],   // Four Foundations: Royal Sapphire
-    [0.72, [12, 22, 46],    0.0],   // Three Horizons: Deep Indigo Velvet (crisp contrast for instruments!)
-    [0.86, [24, 38, 66],    0.15],  // Rapid transition gate
-    [1.0,  [240, 244, 249], 1.0]    // Closure: Pure Sunlit Alabaster
+    [0.0,  [4, 5, 8],       0.0],   // Hero: Pitch Obsidian
+    [0.34, [8, 10, 15],     0.0],   // Four Foundations: Deep Architectural Obsidian
+    [0.70, [14, 17, 23],    0.0],   // Three Horizons: Smoked Slate Charcoal
+    [0.84, [30, 32, 38],    0.16],  // Rapid optical shutter gate
+    [1.0,  [246, 244, 239], 1.0]    // Closure: Warm Gallery Alabaster paper
   ],
   foundations: [
-    [0.0,  [5, 7, 13],      0.0],   // Hero: Midnight Obsidian
-    [0.24, [13, 19, 32],    0.0],   // I Roots: Smoked Graphite
-    [0.48, [12, 26, 52],    0.0],   // II Bearings: Deep Sapphire
-    [0.74, [18, 32, 58],    0.0],   // III Becoming: Indigo Velvet
-    [0.88, [238, 243, 249], 1.0],   // IV Legacy & Closure: Sunlit Alabaster
-    [1.0,  [244, 247, 251], 1.0]
+    [0.0,  [4, 5, 8],       0.0],
+    [0.24, [10, 12, 17],    0.0],
+    [0.48, [13, 16, 22],    0.0],
+    [0.74, [18, 21, 28],    0.0],
+    [0.88, [244, 242, 237], 1.0],
+    [1.0,  [246, 244, 239], 1.0]
   ],
-  login: [[0.0, [5, 7, 13], 0.0], [1.0, [13, 22, 40], 0.0]],
-  info:  [[0.0, [5, 7, 13], 0.0], [1.0, [13, 22, 40], 0.0]]
+  login: [[0.0, [4, 5, 8], 0.0], [1.0, [12, 15, 21], 0.0]],
+  info:  [[0.0, [4, 5, 8], 0.0], [1.0, [12, 15, 21], 0.0]]
 };
 
 let lastPaletteP = -1;
@@ -46,24 +46,24 @@ function applyChapterPalette(p) {
   const inkT = clamp01((light - 0.42) / 0.18);
 
   rootStyle.setProperty("--bg-base", `rgb(${bg[0] | 0}, ${bg[1] | 0}, ${bg[2] | 0})`);
-  rootStyle.setProperty("--topbar-fade", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.86, 0.90));
-  rootStyle.setProperty("--topbar-solid", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.78, 0.84));
-  rootStyle.setProperty("--ink", mixRgb([245, 247, 252], [15, 23, 38], inkT));
-  rootStyle.setProperty("--ink-soft", mixRgba([226, 235, 248], [30, 44, 68], inkT, 0.86, 0.94));
-  rootStyle.setProperty("--ink-muted", mixRgba([186, 206, 232], [60, 78, 108], inkT, 0.80, 0.94));
-  rootStyle.setProperty("--em-color", mixRgb([214, 233, 255], [26, 48, 86], inkT));
-  rootStyle.setProperty("--roman-color", mixRgb([166, 207, 251], [30, 58, 106], inkT));
-  rootStyle.setProperty("--hairline", mixRgba([214, 232, 255], [24, 42, 70], inkT, 0.18, 0.22));
-  rootStyle.setProperty("--glass-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.78, 0.88));
-  rootStyle.setProperty("--glass-bg-strong", mixRgba([18, 28, 48], [255, 255, 255], inkT, 0.90, 0.96));
-  rootStyle.setProperty("--glass-border", mixRgba([210, 230, 255], [28, 52, 90], inkT, 0.26, 0.20));
-  rootStyle.setProperty("--control-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.84, 0.92));
-  rootStyle.setProperty("--control-border", mixRgba([210, 230, 255], [28, 52, 90], inkT, 0.30, 0.24));
-  rootStyle.setProperty("--control-shadow", inkT > 0.5 ? "0 10px 26px rgba(15, 23, 42, 0.12)" : "0 10px 26px rgba(0, 0, 0, 0.34)");
-  rootStyle.setProperty("--deck-dot-bg", mixRgba([190, 214, 244], [28, 52, 90], inkT, 0.28, 0.24));
-  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [240, 245, 252], inkT, 0.06, 0.88));
-  rootStyle.setProperty("--card-mini-border", mixRgba([214, 232, 255], [28, 52, 90], inkT, 0.18, 0.16));
-  rootStyle.setProperty("--icon-filter", inkT > 0.5 ? "none" : "invert(1) brightness(1.06)");
+  rootStyle.setProperty("--topbar-fade", mixRgba([4, 5, 8], [246, 244, 239], inkT, 0.88, 0.90));
+  rootStyle.setProperty("--topbar-solid", mixRgba([4, 5, 8], [246, 244, 239], inkT, 0.82, 0.88));
+  rootStyle.setProperty("--ink", mixRgb([244, 242, 236], [11, 13, 18], inkT));
+  rootStyle.setProperty("--ink-soft", mixRgba([216, 214, 208], [38, 42, 50], inkT, 0.82, 0.92));
+  rootStyle.setProperty("--ink-muted", mixRgba([164, 168, 178], [86, 92, 102], inkT, 0.78, 0.92));
+  rootStyle.setProperty("--em-color", mixRgb([214, 224, 238], [28, 38, 56], inkT));
+  rootStyle.setProperty("--roman-color", mixRgb([196, 208, 226], [30, 40, 60], inkT));
+  rootStyle.setProperty("--hairline", mixRgba([244, 242, 236], [11, 13, 18], inkT, 0.14, 0.16));
+  rootStyle.setProperty("--glass-bg", mixRgba([12, 14, 19], [255, 254, 251], inkT, 0.78, 0.90));
+  rootStyle.setProperty("--glass-bg-strong", mixRgba([18, 21, 28], [255, 255, 255], inkT, 0.92, 0.98));
+  rootStyle.setProperty("--glass-border", mixRgba([244, 242, 236], [11, 13, 18], inkT, 0.16, 0.16));
+  rootStyle.setProperty("--control-bg", mixRgba([14, 16, 22], [255, 254, 251], inkT, 0.80, 0.92));
+  rootStyle.setProperty("--control-border", mixRgba([244, 242, 236], [11, 13, 18], inkT, 0.22, 0.20));
+  rootStyle.setProperty("--control-shadow", inkT > 0.5 ? "0 8px 22px rgba(11, 13, 18, 0.08)" : "0 8px 22px rgba(0, 0, 0, 0.28)");
+  rootStyle.setProperty("--deck-dot-bg", mixRgba([244, 242, 236], [11, 13, 18], inkT, 0.24, 0.22));
+  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [242, 240, 235], inkT, 0.04, 0.90));
+  rootStyle.setProperty("--card-mini-border", mixRgba([244, 242, 236], [11, 13, 18], inkT, 0.12, 0.14));
+  rootStyle.setProperty("--icon-filter", inkT > 0.5 ? "none" : "invert(1) brightness(1.04)");
 
   const flyMorph = clamp01((light - 0.35) / 0.35);
   rootStyle.setProperty("--dark-fly-op", (1 - flyMorph).toFixed(2));
@@ -75,30 +75,23 @@ function applyChapterPalette(p) {
 }
 applyChapterPalette(0);
 
-// Pre-rendered offscreen crystal star sprite (eliminates 80+ createRadialGradient calls/frame!)
-function createStarSprite() {
-  const s = 48;
+// Soft optical dust mote sprite (replaces clip-art 4-point diamond stars!)
+function createDustSprite() {
+  const s = 32;
   const c = document.createElement("canvas");
   c.width = s; c.height = s;
   const g = c.getContext("2d");
   const mid = s / 2;
   const halo = g.createRadialGradient(mid, mid, 0, mid, mid, mid);
-  halo.addColorStop(0, "rgba(255,255,255,1)");
-  halo.addColorStop(0.25, "rgba(200,234,255,0.75)");
-  halo.addColorStop(0.6, "rgba(120,180,245,0.22)");
-  halo.addColorStop(1, "rgba(120,180,245,0)");
+  halo.addColorStop(0, "rgba(244,242,236,0.92)");
+  halo.addColorStop(0.18, "rgba(214,224,238,0.42)");
+  halo.addColorStop(0.55, "rgba(180,196,216,0.08)");
+  halo.addColorStop(1, "rgba(180,196,216,0)");
   g.fillStyle = halo;
   g.beginPath(); g.arc(mid, mid, mid, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#fff";
-  g.beginPath();
-  g.moveTo(mid, 4); g.quadraticCurveTo(mid + 2, mid - 2, s - 4, mid);
-  g.quadraticCurveTo(mid + 2, mid + 2, mid, s - 4);
-  g.quadraticCurveTo(mid - 2, mid + 2, 4, mid);
-  g.quadraticCurveTo(mid - 2, mid - 2, mid, 4);
-  g.fill();
   return c;
 }
-const starSprite = createStarSprite();
+const starSprite = createDustSprite();
 
 // Shared state
 let vw = window.innerWidth, vh = window.innerHeight;
@@ -118,25 +111,15 @@ const scrollBar = document.getElementById("scrollBar");
 const chapterNum = document.getElementById("chapterNum");
 const chapterName = document.getElementById("chapterName");
 const mainFlap = document.getElementById("bflyMainFlap");
-const accentFlaps = [
-  { el: document.querySelector("#bflyFar1 .b-flap"), freq: 2.2, phase: 0.4, baseRot: -16, flip: -1 },
-  { el: document.querySelector("#bflyFar2 .b-flap"), freq: 1.9, phase: 1.7, baseRot: -18, flip: 1 },
-  { el: document.querySelector("#bflyFg1 .b-flap"), freq: 1.65, phase: 0.9, baseRot: 12, flip: 1 },
-  { el: document.querySelector("#bflyFg2 .b-flap"), freq: 2.05, phase: 2.3, baseRot: -8, flip: -1 },
-  { el: document.querySelector("#bflyFg3 .b-flap"), freq: 1.75, phase: 3.1, baseRot: 14, flip: -1 }
-];
 
-const ambientStars = Array.from({ length: 42 }, (_, i) => {
-  const t = Math.random();
-  return {
-    bx: t,
-    by: 0.92 - t * 0.78 + (Math.random() - 0.5) * 0.45,
-    size: i % 5 === 0 ? 22 : 10 + Math.random() * 8,
-    depth: 0.3 + Math.random() * 0.8,
-    phase: Math.random() * Math.PI * 2,
-    speed: 0.0007 + Math.random() * 0.0012
-  };
-});
+const ambientStars = Array.from({ length: 34 }, (_, i) => ({
+  bx: Math.random(),
+  by: Math.random(),
+  size: i % 6 === 0 ? 11 : 4 + Math.random() * 5,
+  depth: 0.25 + Math.random() * 0.75,
+  phase: Math.random() * Math.PI * 2,
+  speed: 0.0005 + Math.random() * 0.0009
+}));
 const cursorStars = [];
 
 function resizeCanvases() {
@@ -163,13 +146,13 @@ if (finePointer && !reducedMotion) {
     if (!cursorActive) { cursorActive = true; document.body.classList.add("cursor-active"); }
     if (cursorDot) { cursorDot.style.left = `${mx}px`; cursorDot.style.top = `${my}px`; }
 
-    if (cursorStars.length < 34 && Math.random() < 0.65) {
+    if (cursorStars.length < 24 && Math.random() < 0.45) {
       cursorStars.push({
-        x: mx + (Math.random() - 0.5) * 16,
-        y: my + (Math.random() - 0.5) * 16,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: -0.4 - Math.random() * 0.75,
-        size: 14 + Math.random() * 14,
+        x: mx + (Math.random() - 0.5) * 14,
+        y: my + (Math.random() - 0.5) * 14,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.25 - Math.random() * 0.5,
+        size: 6 + Math.random() * 7,
         life: 1
       });
     }
@@ -280,15 +263,9 @@ function tick(now) {
   wingPhase += dt * (1 + scrollVelocity * 1.25);
 
   if (mainFlap) {
-    const flap = Math.sin(wingPhase * 2.15);
-    const lift = Math.cos(wingPhase * 2.15);
-    mainFlap.style.transform = `translate3d(0, ${(lift * -14).toFixed(1)}px, 0) rotateX(${(5 + lift * 8).toFixed(1)}deg) rotateY(${(flap * 15).toFixed(1)}deg) rotateZ(${(Math.sin(wingPhase) * 2).toFixed(1)}deg) scaleX(${(1 - Math.abs(flap) * 0.13).toFixed(3)})`;
-  }
-  for (const a of accentFlaps) {
-    if (!a.el) continue;
-    const f = Math.sin(wingPhase * a.freq + a.phase);
-    const l = Math.cos(wingPhase * a.freq * 0.85 + a.phase);
-    a.el.style.transform = `translate3d(${(Math.sin(wingPhase * 0.7 + a.phase) * 8).toFixed(1)}px, ${(l * -13).toFixed(1)}px, 0) rotate(${(a.baseRot + l * 7).toFixed(1)}deg) rotateY(${(f * 20).toFixed(1)}deg) scaleX(${((0.78 + 0.22 * Math.abs(f)) * a.flip).toFixed(3)})`;
+    const flap = Math.sin(wingPhase * 2.05);
+    const lift = Math.cos(wingPhase * 2.05);
+    mainFlap.style.transform = `translate3d(0, ${(lift * -12).toFixed(1)}px, 0) rotateX(${(4 + lift * 7).toFixed(1)}deg) rotateY(${(flap * 14).toFixed(1)}deg) rotateZ(${(Math.sin(wingPhase * 0.9) * 1.8).toFixed(1)}deg) scaleX(${(1 - Math.abs(flap) * 0.12).toFixed(3)})`;
   }
 
   requestAnimationFrame(tick);
@@ -302,13 +279,14 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   const isMobile = vw <= 860;
   const startPose = {
-    home:        { x: "0vw",  y: "0vh",   scale: isMobile ? 0.92 : 0.94, rotation: 0 },
-    foundations: { x: isMobile ? "22vw" : "34vw", y: isMobile ? "-26vh" : "-14vh", scale: isMobile ? 0.56 : 0.72, rotation: 12 },
-    login:       { x: isMobile ? "22vw" : "32vw", y: isMobile ? "-28vh" : "-4vh",  scale: isMobile ? 0.58 : 0.86, rotation: 10 },
-    info:        { x: isMobile ? "20vw" : "34vw", y: isMobile ? "-28vh" : "-10vh", scale: isMobile ? 0.54 : 0.76, rotation: 12 }
-  }[pageType] || { x: "0vw", y: "0vh", scale: 0.94, rotation: 0 };
+    home:        { x: "0vw",  y: "0vh",  scale: 1,                      rotation: 0 },
+    foundations: { x: isMobile ? "24vw" : "34vw", y: isMobile ? "-24vh" : "-10vh", scale: isMobile ? 0.56 : 0.72, rotation: 10 },
+    login:       { x: isMobile ? "22vw" : "32vw", y: isMobile ? "-26vh" : "-2vh",  scale: isMobile ? 0.58 : 0.84, rotation: 8 },
+    info:        { x: isMobile ? "22vw" : "34vw", y: isMobile ? "-26vh" : "-8vh",  scale: isMobile ? 0.54 : 0.74, rotation: 10 }
+  }[pageType] || { x: "0vw", y: "0vh", scale: 1, rotation: 0 };
 
-  gsap.set("#bflyMain", { xPercent: -50, yPercent: -50, ...startPose });
+  // Pure delta positioning — .hero-sculpture CSS Grid locks the vertical center mathematically!
+  gsap.set("#bflyMain", { xPercent: 0, yPercent: 0, ...startPose });
 
   if (!reducedMotion) {
     gsap.utils.toArray(".k-reveal > span").forEach((span) => {
@@ -344,9 +322,12 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
       flight.to("#bflyMain", { x: isMobile ? "-18vw" : "-30vw", y: "6vh", scale: isMobile ? 0.52 : 0.68, rotation: -12, ease: "power2.inOut", duration: 1 });
     }
 
-    gsap.to(".glass-wave--tl", { yPercent: -20, xPercent: -8, rotation: -4, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 } });
-    gsap.to(".glass-wave--br", { yPercent: 16, xPercent: 8, rotation: 4, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 } });
-    gsap.to(".silk-ribbons", { yPercent: -12, scale: 1.06, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.8 } });
+    gsap.to(".hero-arch", {
+      scale: 1.48,
+      opacity: 0.14,
+      ease: "none",
+      scrollTrigger: { trigger: "body", start: "top top", end: "42% top", scrub: 0.8 }
+    });
 
     if (finePointer) {
       const tiltEl = document.getElementById("bflyMainTilt");

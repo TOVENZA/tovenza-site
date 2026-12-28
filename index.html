@@ -24,7 +24,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228l" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228m" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="home">
@@ -36,132 +36,29 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Layer 0: Obsidian → Alabaster Studio Backdrop + Real-Time GLSL Liquid-Glass Shader -->
+  <!-- Layer 0: Pitch Obsidian -> Warm Gallery Alabaster Optical Stage -->
   <div class="studio-stage" aria-hidden="true">
     <div class="studio-spotlight"></div>
     <canvas id="gl-shader"></canvas>
-    <div class="studio-caustic studio-caustic--a"></div>
-    <div class="studio-caustic studio-caustic--b"></div>
     <div class="studio-grain"></div>
 
-    <!-- Top-Left Liquid-Glass Chrome Wave -->
-    <svg class="glass-wave glass-wave--tl" viewBox="0 0 900 720" fill="none" preserveAspectRatio="xMinYMin slice">
-      <defs>
-        <linearGradient id="glass-tl-fill" x1="0" y1="0" x2="720" y2="540" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#c9e2ff" stop-opacity="0.22" />
-          <stop offset="32%" stop-color="#7fa3ca" stop-opacity="0.12" />
-          <stop offset="68%" stop-color="#ffffff" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#8bb3d9" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="glass-tl-rim" x1="60" y1="0" x2="620" y2="480" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
-          <stop offset="38%" stop-color="#a8d4ff" stop-opacity="0.45" />
-          <stop offset="72%" stop-color="#5d7ea6" stop-opacity="0.15" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="glass-tl-prism" x1="0" y1="80" x2="480" y2="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.18" />
-          <stop offset="50%" stop-color="#d2c3ff" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M-40,-40 L540,-40 C420,90 360,120 265,240 C190,335 160,460 -40,585 Z" fill="url(#glass-tl-fill)" />
-      <path d="M-40,120 C125,115 215,155 295,60 C355,-12 425,-28 505,-40" stroke="url(#glass-tl-rim)" stroke-width="3.5" stroke-linecap="round" />
-      <path d="M-40,340 C95,295 140,220 235,145 C315,82 395,120 510,-10" stroke="url(#glass-tl-prism)" stroke-width="34" stroke-linecap="round" />
-      <path d="M-40,460 C70,390 120,305 180,225 C250,130 330,105 460,18" stroke="url(#glass-tl-rim)" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+    <!-- Monumental TOVENZA Architectural Arch Portal -->
+    <svg class="hero-arch" viewBox="0 0 420 560" fill="none" preserveAspectRatio="xMidYMid meet">
+      <path class="arch-draw arch-draw--outer" d="M 38 548 V 230 C 38 112 114 34 210 34 C 306 34 382 112 382 230 V 548" stroke="currentColor" stroke-width="1" />
+      <path class="arch-draw arch-draw--inner" d="M 76 548 V 236 C 76 142 135 76 210 76 C 285 76 344 142 344 236 V 548" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.45" />
+      <line class="arch-axis" x1="210" y1="0" x2="210" y2="560" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.16" />
+      <line class="arch-horizon" x1="0" y1="548" x2="420" y2="548" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.32" />
     </svg>
-
-    <!-- Bottom-Right Liquid-Glass Chrome Wave -->
-    <svg class="glass-wave glass-wave--br" viewBox="0 0 960 760" fill="none" preserveAspectRatio="xMaxYMax slice">
-      <defs>
-        <linearGradient id="glass-br-fill" x1="960" y1="760" x2="220" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#b8d6f5" stop-opacity="0.22" />
-          <stop offset="30%" stop-color="#6f95bd" stop-opacity="0.12" />
-          <stop offset="68%" stop-color="#d8ecff" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#8cb1d6" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="glass-br-rim" x1="960" y1="720" x2="280" y2="260" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
-          <stop offset="44%" stop-color="#a6d5ff" stop-opacity="0.42" />
-          <stop offset="78%" stop-color="#4e6f94" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="glass-br-prism" x1="940" y1="540" x2="340" y2="220" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#90d2ff" stop-opacity="0.18" />
-          <stop offset="52%" stop-color="#cabaff" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M990,800 L210,800 C330,685 450,625 565,505 C695,370 760,210 990,95 Z" fill="url(#glass-br-fill)" />
-      <path d="M275,785 C420,695 495,575 615,490 C735,405 835,345 990,220" stroke="url(#glass-br-prism)" stroke-width="44" stroke-linecap="round" />
-      <path d="M350,795 C470,680 565,610 680,475 C780,358 845,275 990,155" stroke="url(#glass-br-rim)" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M510,795 C615,690 710,590 815,480 C885,405 935,360 990,315" stroke="url(#glass-br-rim)" stroke-width="1.4" stroke-linecap="round" opacity="0.68" />
-    </svg>
-
-    <!-- Luminous Silk Glass Ribbons -->
-    <svg class="silk-ribbons" viewBox="0 0 1600 900" fill="none" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="ribbon-main" x1="120" y1="820" x2="1480" y2="120" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8cd2ff" stop-opacity="0" />
-          <stop offset="20%" stop-color="#8ec7f0" stop-opacity="0.28" />
-          <stop offset="50%" stop-color="#e3f4ff" stop-opacity="0.52" />
-          <stop offset="80%" stop-color="#80b3e0" stop-opacity="0.26" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="ribbon-edge" x1="80" y1="780" x2="1520" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="30%" stop-color="#ffffff" stop-opacity="0.72" />
-          <stop offset="68%" stop-color="#b4e0ff" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path class="ribbon-path ribbon-path--1" d="M-40,790 C220,760 320,565 565,575 C835,586 895,380 1165,335 C1355,303 1455,215 1640,95" stroke="url(#ribbon-main)" stroke-width="24" stroke-linecap="round" />
-      <path class="ribbon-path ribbon-path--2" d="M-40,790 C220,760 320,565 565,575 C835,586 895,380 1165,335 C1355,303 1455,215 1640,95" stroke="url(#ribbon-edge)" stroke-width="1.8" stroke-linecap="round" />
-      <path class="ribbon-path ribbon-path--3" d="M120,860 C340,705 510,720 710,590 C920,455 1045,455 1265,390 C1430,342 1510,275 1650,205" stroke="url(#ribbon-main)" stroke-width="9" stroke-linecap="round" opacity="0.65" />
-      <path class="ribbon-path ribbon-path--4" d="M240,680 C435,530 615,495 820,440 C1030,384 1190,260 1560,150" stroke="url(#ribbon-edge)" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
-    </svg>
-
-    <div class="b-fly b-fly--far1" id="bflyFar1">
-      <div class="b-flap b-flap--fast">
-        <img class="b-img b-img--dark" src="/assets/butterfly-accent-dark.webp" alt="" width="426" height="427" decoding="async" />
-        <img class="b-img b-img--light" src="/assets/butterfly-accent.webp" alt="" width="470" height="496" decoding="async" />
-      </div>
-    </div>
-    <div class="b-fly b-fly--far2" id="bflyFar2">
-      <div class="b-flap b-flap--mid">
-        <img class="b-img b-img--dark" src="/assets/butterfly-accent-dark.webp" alt="" width="426" height="427" decoding="async" />
-        <img class="b-img b-img--light" src="/assets/butterfly-accent.webp" alt="" width="470" height="496" decoding="async" />
-      </div>
-    </div>
   </div>
 
-  <!-- Layer 1: Living Foreground Crystal Butterflies (morph dark ↔ light with chapter lighting!) -->
-  <div class="butterfly-foreground" aria-hidden="true">
+  <!-- Layer 1: Single Unforgettable Sculptural Crystal Butterfly (centered via CSS Grid!) -->
+  <div class="hero-sculpture" aria-hidden="true">
     <div class="b-hero-anchor" id="bflyMain">
       <div class="b-hero-tilt" id="bflyMainTilt">
         <div class="b-hero-wing-rig" id="bflyMainFlap">
           <img class="b-hero-img b-img--dark" src="/assets/butterfly-main-dark.webp" alt="" width="715" height="674" decoding="async" fetchpriority="high" />
           <img class="b-hero-img b-img--light" src="/assets/butterfly-main.webp" alt="" width="762" height="681" decoding="async" />
         </div>
-      </div>
-    </div>
-
-    <div class="b-fly b-fly--fg1" id="bflyFg1">
-      <div class="b-flap b-flap--a">
-        <img class="b-img b-img--dark" src="/assets/butterfly-accent-dark.webp" alt="" width="426" height="427" decoding="async" />
-        <img class="b-img b-img--light" src="/assets/butterfly-accent.webp" alt="" width="470" height="496" decoding="async" />
-      </div>
-    </div>
-    <div class="b-fly b-fly--fg2" id="bflyFg2">
-      <div class="b-flap b-flap--b">
-        <img class="b-img b-img--dark" src="/assets/butterfly-accent-dark.webp" alt="" width="426" height="427" decoding="async" />
-        <img class="b-img b-img--light" src="/assets/butterfly-accent.webp" alt="" width="470" height="496" decoding="async" />
-      </div>
-    </div>
-    <div class="b-fly b-fly--fg3" id="bflyFg3">
-      <div class="b-flap b-flap--c">
-        <img class="b-img b-img--dark" src="/assets/butterfly-accent-dark.webp" alt="" width="426" height="427" decoding="async" />
-        <img class="b-img b-img--light" src="/assets/butterfly-accent.webp" alt="" width="470" height="496" decoding="async" />
       </div>
     </div>
   </div>
@@ -180,29 +77,37 @@
       <span class="brand-word">TOVENZA</span>
     </a>
     <div class="topbar-actions">
-      <a class="glass-pill glass-pill--login magnetic" href="/login"><span>Login</span></a>
+      <a class="nav-link magnetic" href="/login"><span>Login</span></a>
     </div>
   </header>
   <main id="main-content">
     <section class="hero" id="top" data-chapter="00" data-label="Origin" aria-label="TOVENZA Hero">
-      <div class="hero-caption">
-        <p class="eyebrow k-reveal"><span>India · Institutional House</span></p>
-        <p class="hero-statement k-reveal"><span>Built to <em>endure.</em></span></p>
-        <p class="hero-sub">Quiet advisory &amp; digital instruments across Career clarity, Vedic diagnostics, and enduring capability.</p>
+      <div class="hero-editorial">
+        <p class="eyebrow k-reveal"><span>India · Institutional House · Est. 2026</span></p>
+        <h1 class="hero-monument k-reveal"><span>Built to <em>endure.</em></span></h1>
       </div>
-      <div class="hero-cta-wrap">
-        <a class="glass-pill glass-pill--explore magnetic" href="/foundations">
-          <span>Explore TOVENZA</span>
+
+      <div class="hero-meta-bar">
+        <div class="hero-meta hero-meta--left">
+          <span class="meta-k">Mandate</span>
+          <span class="meta-v">Quiet advisory &amp; digital instruments across Career, Vedic diagnostics, and capability.</span>
+        </div>
+        <a class="aperture-cta magnetic" href="/foundations">
+          <span>Explore Archive</span>
           <span class="pill-arrow" aria-hidden="true">→</span>
         </a>
-        <p class="scroll-hint" aria-hidden="true">Scroll through light &amp; shadow</p>
+        <div class="hero-meta hero-meta--right">
+          <span class="meta-k">28.6139° N · 77.2090° E</span>
+          <span class="meta-v">Scroll to enter</span>
+        </div>
       </div>
     </section>
 
     <section class="story-section foundations-prime" id="foundations" data-chapter="01" data-label="Foundations" aria-labelledby="foundations-prime-title">
+      <span class="section-watermark" aria-hidden="true">01</span>
       <div class="floating-head">
         <p class="eyebrow k-reveal"><span>Institutional Architecture</span></p>
-        <h1 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h1>
+        <h2 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h2>
         <p class="lede floating-lede">
           Precision, restraint, and permanence across four floating pillars — crafted in clarity, not noise.
         </p>
@@ -288,6 +193,7 @@
     </section>
 
     <section class="story-section horizons" id="horizons" data-chapter="02" data-label="Horizons" aria-labelledby="horizons-title">
+      <span class="section-watermark" aria-hidden="true">02</span>
       <div class="floating-head">
         <p class="eyebrow k-reveal"><span>Interactive Disciplines</span></p>
         <h2 id="horizons-title" class="section-title k-reveal"><span>Three <em>Horizons</em></span></h2>
@@ -421,9 +327,9 @@
 
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228l" defer></script>
-  <script src="/js/audio.js?v=20261228l" defer></script>
-  <script src="/js/artifacts.js?v=20261228l" defer></script>
-  <script src="/js/studio.js?v=20261228l" defer></script>
+  <script src="/js/shader.js?v=20261228m" defer></script>
+  <script src="/js/audio.js?v=20261228m" defer></script>
+  <script src="/js/artifacts.js?v=20261228m" defer></script>
+  <script src="/js/studio.js?v=20261228m" defer></script>
 </body>
 </html>
