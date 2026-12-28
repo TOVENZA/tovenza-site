@@ -59,6 +59,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   background: var(--bg-base);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -69,7 +70,7 @@ html {
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg-base);
   color: var(--ink);
 }
@@ -716,6 +717,14 @@ main { position: relative; z-index: 10; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .form-actions .modal-submit { flex: 1 1 220px; width: auto; margin-top: 0; }
 .copy-btn { height: 48px; padding: 0 22px; }
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-honest-note { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--ink-muted); }
 .contact-form { margin-top: 26px; }
 @media (max-width: 680px) {
@@ -781,17 +790,24 @@ main { position: relative; z-index: 10; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 
-/* Responsive */
+/* Responsive & iPhone 375–430px Polish */
 @media (max-width: 860px) {
-  .topbar { grid-template-columns: auto 1fr auto; gap: 10px; }
+  .topbar { grid-template-columns: auto 1fr auto; gap: 8px; padding: 14px 16px 24px; }
+  .brand-word { font-size: 18px; letter-spacing: 0.22em; text-indent: 0.22em; }
+  .brand-icon { width: 20px; height: 20px; }
   .sound-label { display: none; }
-  .sound-toggle { width: 38px; padding: 0; justify-content: center; }
+  .sound-toggle { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .glass-pill--login { height: 38px; padding: 0 16px; font-size: 10.5px; }
   .b-hero-anchor { width: min(74vw, 380px); }
-  .floating-card { width: min(88vw, 350px); height: 386px; margin-left: calc(min(88vw, 350px) / -2); }
-  .floating-card--artifact { width: min(90vw, 360px); height: 470px; margin-left: calc(min(90vw, 360px) / -2); }
-  .deck-stage { height: 416px; }
-  .floating-deck--horizons .deck-stage { height: 496px; }
-  .artifact-box--astro { flex-direction: column; text-align: center; }
+  .hero-caption { top: 88px; padding: 0 12px; }
+  .hero-sub { font-size: 13.5px; line-height: 1.55; max-width: 34ch; }
+  .floating-card { width: min(88vw, 350px); height: 392px; margin-left: calc(min(88vw, 350px) / -2); }
+  .floating-card--artifact { width: min(90vw, 360px); height: 492px; margin-left: calc(min(90vw, 360px) / -2); }
+  .deck-stage { height: 418px; }
+  .floating-deck--horizons .deck-stage { height: 516px; }
+  .deck-btn { width: 46px; height: 46px; }
+  .artifact-box--astro { flex-direction: column; text-align: center; gap: 10px; }
+  .astro-dial { width: 108px; height: 108px; }
   .foundation-card { max-width: 100%; width: 100%; }
   .foundation-step--left, .foundation-step--right { justify-content: center; }
   .b-fly--far1 { top: 18%; left: 6%; }
@@ -799,6 +815,22 @@ main { position: relative; z-index: 10; }
   .b-fly--fg1 { top: 44%; left: 1%; }
   .b-fly--fg2 { top: 76%; left: 4%; }
   .b-fly--fg3 { top: 70%; right: 2%; }
+}
+
+@media (max-width: 400px) {
+  .brand-word { font-size: 15.5px; letter-spacing: 0.18em; text-indent: 0.18em; }
+  .glass-pill--login { padding: 0 13px; }
+  .glass-pill--explore { padding: 0 24px; }
+  .fc-float { padding: 24px 20px; }
+  .floating-card { height: 412px; }
+  .floating-card--artifact { height: 514px; }
+  .floating-deck--horizons .deck-stage { height: 536px; }
+}
+
+@media (max-height: 700px) and (max-width: 860px) {
+  .hero-caption { top: 76px; }
+  .hero-statement { font-size: 1.85rem; }
+  .b-hero-anchor { width: min(64vw, 300px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

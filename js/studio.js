@@ -483,10 +483,20 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
   layout();
 });
 
-// Real Private Access & Contact Form Handlers (validated mailto compose + 1-click copy, zero fake submissions!)
+// Real Private Access & Contact Form Handlers (POST /api/submit with honest mailto fallback!)
+function collectFormPayload(form) {
+  const kind = form.dataset.kind || "contact";
+  const name = (form.querySelector('input[autocomplete="name"]')?.value || "").trim();
+  const email = (form.querySelector('input[type="email"]')?.value || "").trim();
+  const topic = (form.querySelector("select")?.value || "").trim();
+  const message = (form.querySelector("textarea")?.value || "").trim();
+  const website = (form.querySelector('input[name="website"]')?.value || "").trim();
+  return { kind, name, email, topic, message, website };
+}
+
 function composeFormBody(form) {
   const lines = [];
-  form.querySelectorAll("input, select, textarea").forEach((el) => {
+  form.querySelectorAll("input:not([name='website']), select, textarea").forEach((el) => {
     const val = (el.value || "").trim();
     if (!val) return;
     const label = form.querySelector(`label[for="${el.id}"]`)?.textContent?.replace("(optional)", "").trim() || el.id;
@@ -502,15 +512,45 @@ for (const cfg of [
   const form = document.getElementById(cfg.formId);
   const status = document.getElementById(cfg.statusId);
   if (!form || !status) continue;
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    const subject = encodeURIComponent(form.dataset.mailtoSubject || "TOVENZA Enquiry");
-    const body = encodeURIComponent(composeFormBody(form));
-    const mailtoUrl = `mailto:support@tovenza.in?subject=${subject}&body=${body}`;
-    status.textContent = "Opening your email client addressed to support@tovenza.in… If it doesn't open, tap Copy Text and email us directly.";
-    window.location.href = mailtoUrl;
+    const payload = collectFormPayload(form);
+    if (submitBtn) submitBtn.disabled = true;
+    status.textContent = "Sending your request…";
+
+    try {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        status.textContent = payload.kind === "access"
+          ? "Request received. Our desk will reply to you personally."
+          : "Message sent to our desk. Thank you for writing.";
+        form.reset();
+        return;
+      }
+      if (res.status === 503 && json.configured === false) {
+        const subject = encodeURIComponent(form.dataset.mailtoSubject || "TOVENZA Enquiry");
+        const body = encodeURIComponent(composeFormBody(form));
+        status.textContent = "Direct inbox isn't enabled yet — opening your email app addressed to support@tovenza.in (or tap Copy Text).";
+        window.location.href = `mailto:support@tovenza.in?subject=${subject}&body=${body}`;
+        return;
+      }
+      status.textContent = json.error || "Unable to send right now. Please tap Copy Text or email support@tovenza.in.";
+    } catch {
+      const subject = encodeURIComponent(form.dataset.mailtoSubject || "TOVENZA Enquiry");
+      const body = encodeURIComponent(composeFormBody(form));
+      status.textContent = "Connection issue — opening your email app addressed to support@tovenza.in.";
+      window.location.href = `mailto:support@tovenza.in?subject=${subject}&body=${body}`;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   const copyBtn = form.querySelector(`[data-copy-form="${cfg.formId}"]`);

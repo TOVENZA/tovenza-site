@@ -24,7 +24,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228i" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228j" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="login">
@@ -189,7 +189,8 @@
         <p class="eyebrow k-reveal"><span>Private Access · Invite-Only</span></p>
         <h1 id="login-title" class="display-title auth-title k-reveal"><span>Request <em>Access.</em></span></h1>
         <p class="lede auth-copy">Member workspaces open by invitation. Submit your details below to prepare a direct request to <strong>support@tovenza.in</strong> — reviewed personally by our desk.</p>
-        <form id="accessForm" class="modal-form" data-mailto-subject="TOVENZA Private Access Request">
+        <form id="accessForm" class="modal-form" data-kind="access" data-mailto-subject="TOVENZA Private Access Request">
+          <div class="hp-field" aria-hidden="true"><label for="accessWebsite">Website</label><input id="accessWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <div class="form-row">
             <div class="form-field">
               <label class="field-label" for="accessName">Full name</label>
@@ -264,9 +265,9 @@
 
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228i" defer></script>
-  <script src="/js/audio.js?v=20261228i" defer></script>
-  <script src="/js/artifacts.js?v=20261228i" defer></script>
-  <script src="/js/studio.js?v=20261228i" defer></script>
+  <script src="/js/shader.js?v=20261228j" defer></script>
+  <script src="/js/audio.js?v=20261228j" defer></script>
+  <script src="/js/artifacts.js?v=20261228j" defer></script>
+  <script src="/js/studio.js?v=20261228j" defer></script>
 </body>
 </html>
