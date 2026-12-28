@@ -9,6 +9,33 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const rateBuckets = new Map();
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const prev = (rateBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (prev.length >= RATE_MAX) { rateBuckets.set(ip, prev); return false; }
+  prev.push(now);
+  rateBuckets.set(ip, prev);
+  if (rateBuckets.size > 500) {
+    for (const [k, arr] of rateBuckets) {
+      if (!arr.some((t) => now - t < RATE_WINDOW_MS)) rateBuckets.delete(k);
+    }
+  }
+  return true;
+}
+
+function originAllowed(val, deploymentHost) {
+  if (!val) return false;
+  try {
+    const o = new URL(val).origin;
+    return ALLOWED_ORIGINS.has(o) || (deploymentHost && o === deploymentHost);
+  } catch {
+    return false;
+  }
+}
 
 function cleanText(val, max) {
   if (typeof val !== "string") return "";
@@ -41,10 +68,22 @@ export default async function handler(req, res) {
     return sendJson(res, 405, { ok: false, error: "Method not allowed." });
   }
 
-  const origin = req.headers.origin;
   const deploymentHost = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null;
-  if (origin && !ALLOWED_ORIGINS.has(origin) && origin !== deploymentHost) {
+  const origin = req.headers.origin;
+  const referer = req.headers.referer;
+  if ((origin && !originAllowed(origin, deploymentHost)) || (!origin && referer && !originAllowed(referer, deploymentHost))) {
     return sendJson(res, 403, { ok: false, error: "Origin not permitted." });
+  }
+
+  const ct = String(req.headers["content-type"] || "").toLowerCase();
+  if (!ct.includes("application/json")) {
+    return sendJson(res, 415, { ok: false, error: "Expected JSON payload." });
+  }
+
+  const ip = String(req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+  if (!checkRateLimit(ip)) {
+    res.setHeader("Retry-After", "600");
+    return sendJson(res, 429, { ok: false, error: "Too many requests. Please wait a few minutes or email support@tovenza.in." });
   }
 
   let data;
@@ -91,7 +130,8 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ from, to: [to], reply_to: email, subject, text })
+        body: JSON.stringify({ from, to: [to], reply_to: email, subject, text }),
+        signal: AbortSignal.timeout(8000)
       });
       if (!r.ok) return sendJson(res, 502, { ok: false, error: "Email delivery failed. Please email support@tovenza.in directly." });
       return sendJson(res, 200, { ok: true, mode: "email" });
@@ -112,7 +152,8 @@ export default async function handler(req, res) {
           "Content-Type": "application/json",
           Prefer: "return=minimal"
         },
-        body: JSON.stringify({ kind, name, email, topic, message: message || null })
+        body: JSON.stringify({ kind, name, email, topic, message: message || null }),
+        signal: AbortSignal.timeout(8000)
       });
       if (!r.ok) return sendJson(res, 502, { ok: false, error: "Could not save request right now. Please email support@tovenza.in directly." });
       return sendJson(res, 200, { ok: true, mode: "stored" });
