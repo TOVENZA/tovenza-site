@@ -294,11 +294,11 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   const isMobile = vw <= 860;
   const startPose = {
-    home:        { x: "0vw",  y: "2vh",  scale: 1,                      rotation: 0 },
-    foundations: { x: isMobile ? "22vw" : "34vw", y: isMobile ? "-26vh" : "-14vh", scale: isMobile ? 0.54 : 0.66, rotation: 12 },
-    login:       { x: isMobile ? "22vw" : "32vw", y: isMobile ? "-28vh" : "-4vh",  scale: isMobile ? 0.58 : 0.82, rotation: 10 },
-    info:        { x: isMobile ? "20vw" : "34vw", y: isMobile ? "-28vh" : "-10vh", scale: isMobile ? 0.52 : 0.72, rotation: 12 }
-  }[pageType] || { x: "0vw", y: "0vh", scale: 1, rotation: 0 };
+    home:        { x: "0vw",  y: "0vh",   scale: isMobile ? 0.92 : 0.94, rotation: 0 },
+    foundations: { x: isMobile ? "22vw" : "34vw", y: isMobile ? "-26vh" : "-14vh", scale: isMobile ? 0.56 : 0.72, rotation: 12 },
+    login:       { x: isMobile ? "22vw" : "32vw", y: isMobile ? "-28vh" : "-4vh",  scale: isMobile ? 0.58 : 0.86, rotation: 10 },
+    info:        { x: isMobile ? "20vw" : "34vw", y: isMobile ? "-28vh" : "-10vh", scale: isMobile ? 0.54 : 0.76, rotation: 12 }
+  }[pageType] || { x: "0vw", y: "0vh", scale: 0.94, rotation: 0 };
 
   gsap.set("#bflyMain", { xPercent: -50, yPercent: -50, ...startPose });
 

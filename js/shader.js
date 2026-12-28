@@ -59,9 +59,9 @@
       float spec = exp(-md * 4.4) * (0.24 + 0.4 * ridge);
       float vig = smoothstep(1.25, 0.15, length(p * vec2(0.85, 1.0)));
 
-      vec3 darkCol = mix(vec3(0.16, 0.30, 0.52), vec3(0.46, 0.72, 0.98), ridge) * (0.45 + 0.55 * vig)
-                   + vec3(0.55, 0.78, 1.0) * spec * 0.5;
-      float darkAlpha = clamp((ridge * 0.34 + spec * 0.3) * (0.45 + 0.55 * vig), 0.0, 0.46);
+      vec3 darkCol = mix(vec3(0.06, 0.14, 0.28), vec3(0.32, 0.56, 0.88), ridge) * (0.38 + 0.62 * vig)
+                   + vec3(0.55, 0.78, 1.0) * spec * 0.42;
+      float darkAlpha = clamp((ridge * 0.18 + spec * 0.22) * (0.4 + 0.6 * vig), 0.0, 0.26);
 
       vec3 lightCol = mix(vec3(0.82, 0.9, 0.98), vec3(1.0), ridge);
       float lightAlpha = clamp((ridge * 0.24 + spec * 0.18) * (0.45 + 0.55 * vig), 0.0, 0.34);
