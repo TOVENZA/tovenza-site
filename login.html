@@ -11,7 +11,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228f" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228g" />
 </head>
 <body data-page="login">
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
@@ -153,7 +153,12 @@
 
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
-    <div class="topbar-spacer" aria-hidden="true"></div>
+    <div class="topbar-left">
+      <button type="button" class="sound-toggle magnetic" id="soundToggle" aria-pressed="false" aria-label="Toggle ambient crystal soundscape">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound</span>
+      </button>
+    </div>
     <a class="brand" href="/" aria-label="TOVENZA home">
       <img class="brand-icon" src="/assets/tovenza-icon.svg" alt="" width="24" height="24" />
       <span class="brand-word">TOVENZA</span>
@@ -216,7 +221,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228f" defer></script>
-  <script src="/js/studio.js?v=20261228f" defer></script>
+  <script src="/js/shader.js?v=20261228g" defer></script>
+  <script src="/js/audio.js?v=20261228g" defer></script>
+  <script src="/js/artifacts.js?v=20261228g" defer></script>
+  <script src="/js/studio.js?v=20261228g" defer></script>
 </body>
 </html>

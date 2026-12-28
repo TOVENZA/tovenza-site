@@ -388,7 +388,56 @@ body.cursor-hover .cursor-dot {
   color: var(--ink);
 }
 
+.topbar-left { justify-self: start; pointer-events: auto; }
 .topbar-actions { justify-self: end; pointer-events: auto; }
+
+/* Minimal Spatial Sound Toggle Pill */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.sound-toggle:hover,
+.sound-toggle.is-on {
+  color: var(--ink);
+  border-color: rgba(182, 220, 255, 0.56);
+}
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 11px;
+}
+.sound-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.72;
+  transition: height 0.2s ease;
+}
+.sound-toggle.is-on .sound-bars i:nth-child(1) { animation: soundWave 0.9s ease-in-out infinite alternate; }
+.sound-toggle.is-on .sound-bars i:nth-child(2) { animation: soundWave 0.7s ease-in-out 0.15s infinite alternate; }
+.sound-toggle.is-on .sound-bars i:nth-child(3) { animation: soundWave 1.05s ease-in-out 0.3s infinite alternate; }
+@keyframes soundWave {
+  from { height: 3px; }
+  to { height: 11px; }
+}
 
 /* Magnetic Liquid-Glass Pill Buttons */
 .glass-pill {
@@ -868,110 +917,176 @@ main { position: relative; z-index: 10; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s ease; }
 .site-footer a:hover { color: var(--ink); }
 
-/* Phase 2: Interactive Liquid-Glass Card Sliders & Specular Sheen */
-.panel-header-row {
+/* Phase 3: Creative Floating 3D Spatial Card Deck (Zero Box Wrapper!) */
+.floating-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(34px, 5vw, 56px);
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: clamp(26px, 3.6vw, 38px);
+  flex-direction: column;
+  align-items: center;
 }
-.panel-header-row .panel-header { margin-bottom: 0; }
-.section-head-row { margin-bottom: 24px; }
-.section-head-row .section-head { margin-bottom: 0; }
+.floating-lede {
+  text-align: center;
+  margin: 0 auto;
+}
 
-.slider-controls {
+.floating-deck {
+  position: relative;
+  width: 100%;
+  outline: none;
+  padding: 16px 0 8px;
+}
+.deck-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 50vw, 440px);
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+.floating-deck--horizons .deck-stage {
+  height: clamp(430px, 52vw, 480px);
+}
+
+.floating-card {
+  position: absolute;
+  width: min(88vw, 430px);
+  min-height: 360px;
+  padding: 0;
+  border-radius: 30px;
+  transform-origin: center center;
+  transition: transform 0.78s var(--ease-glass), opacity 0.6s ease, filter 0.6s ease, box-shadow 0.6s ease, border-color 0.5s ease;
+  will-change: transform, opacity;
+  user-select: none;
+}
+.floating-card--artifact {
+  width: min(90vw, 470px);
+  min-height: 410px;
+}
+
+.fc-float {
+  position: relative;
+  height: 100%;
+  padding: clamp(28px, 3.6vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Gentle organic levitation ONLY on active focal plate! */
+.floating-card.is-active {
+  z-index: 6;
+  border-color: rgba(212, 234, 255, 0.52);
+  box-shadow:
+    0 38px 96px rgba(0, 0, 0, 0.42),
+    0 0 44px rgba(132, 194, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+.floating-card.is-active .fc-float {
+  animation: plateLevitate 5.8s ease-in-out infinite;
+}
+@keyframes plateLevitate {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.floating-card:not(.is-active) {
+  cursor: pointer;
+}
+
+.fc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.fc-top .mini-roman { margin-bottom: 0; font-size: 1.5rem; }
+.fc-index {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.fc-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.fc-copy {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+.fc-principle {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--em-color);
+}
+.fc-link {
+  margin-top: auto;
+  padding-top: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--roman-color);
+  transition: transform 0.3s var(--ease-glass);
 }
-.slider-btn {
+.fc-link:hover { transform: translateX(4px); }
+
+/* Floating Deck Navigation */
+.deck-nav {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.deck-btn {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
-  background: var(--card-mini-bg);
+  background: var(--glass-bg);
   color: var(--ink);
   font-size: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transition: transform 0.3s var(--ease-glass), background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
 }
-.slider-btn:hover {
+.deck-btn:hover {
   background: var(--glass-bg-strong);
-  border-color: rgba(204, 228, 255, 0.56);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18), 0 0 18px rgba(140, 198, 255, 0.22);
+  border-color: rgba(206, 230, 255, 0.65);
+  box-shadow: 0 0 22px rgba(140, 198, 255, 0.28);
 }
-.slider-btn:disabled {
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-.glass-slider {
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 8px 4px 18px;
-  margin: -8px -4px -10px;
-  outline: none;
-}
-.glass-slider::-webkit-scrollbar { display: none; }
-.glass-slider.is-dragging {
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
-}
-
-.slider-track {
-  display: flex;
-  gap: clamp(16px, 2vw, 22px);
-}
-.slider-card {
-  flex: 0 0 calc(46% - 10px);
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  min-height: 256px;
-}
-.slider-track--horizons .slider-card {
-  flex: 0 0 calc(44% - 10px);
-  min-height: 240px;
-}
-
-.slide-cta {
-  margin-top: auto;
-  padding-top: 20px;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--roman-color);
-  transition: transform 0.3s var(--ease-glass);
-}
-.slider-card:hover .slide-cta {
-  transform: translateX(4px);
-}
-
-.slider-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-}
-.slider-dots {
+.deck-dots {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
-.slider-dot {
+.deck-dot {
   width: 18px;
   height: 3px;
   border-radius: 999px;
@@ -980,24 +1095,127 @@ main { position: relative; z-index: 10; }
   background: var(--hairline);
   transition: width 0.35s var(--ease-glass), background 0.3s ease, box-shadow 0.3s ease;
 }
-.slider-dot.is-active {
-  width: 40px;
+.deck-dot.is-active {
+  width: 44px;
   background: var(--roman-color);
-  box-shadow: 0 0 12px rgba(158, 200, 245, 0.55);
+  box-shadow: 0 0 12px rgba(158, 200, 245, 0.65);
 }
-.slider-hint {
+.deck-hint {
+  text-align: center;
+  margin-top: 14px;
   font-size: 9.5px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
-/* Specular optical glass sheen tracking pointer inside every card */
-.specular-card {
-  position: relative;
-  overflow: hidden;
+.floating-metrics {
+  max-width: 680px;
+  margin: 48px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  text-align: center;
 }
+
+/* Phase 3 Interactive Horizon Artifacts */
+.artifact-box {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card-mini-bg);
+  border: 1px solid var(--card-mini-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.artifact-box--astro {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+.artifact-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.artifact-big {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+}
+.artifact-big--sm { font-size: 1.75rem; }
+.artifact-unit {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.artifact-sliders { display: flex; flex-direction: column; gap: 9px; }
+.a-slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.a-slider--full { flex-direction: column; align-items: stretch; gap: 6px; }
+.a-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  max-width: 160px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--hairline);
+  outline: none;
+}
+.a-slider--full input[type="range"] { max-width: 100%; }
+.a-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #7ab5ec;
+  box-shadow: 0 0 12px rgba(140, 198, 255, 0.72);
+}
+.artifact-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.astro-dial {
+  width: 126px;
+  height: 126px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.astro-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.learn-svg {
+  width: 100%;
+  height: 82px;
+  color: var(--ink);
+}
+
+/* Specular optical glass sheen tracking pointer inside every card */
+.specular-card { position: relative; overflow: hidden; }
 .specular-card::after {
   content: "";
   position: absolute;
@@ -1006,23 +1224,27 @@ main { position: relative; z-index: 10; }
   pointer-events: none;
   opacity: var(--spec-op, 0);
   background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(218, 238, 255, 0.22),
-    rgba(176, 214, 255, 0.08) 38%,
-    transparent 70%
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(222, 240, 255, 0.24),
+    rgba(176, 214, 255, 0.08) 40%,
+    transparent 72%
   );
   transition: opacity 0.35s ease;
 }
 
 @media (max-width: 860px) {
-  .panel-header-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .slider-card,
-  .slider-track--horizons .slider-card {
-    flex: 0 0 86%;
-  }
+  .topbar { grid-template-columns: auto 1fr auto; gap: 10px; }
+  .topbar .sound-label { display: none; }
+  .sound-toggle { width: 38px; padding: 0; justify-content: center; }
+  .artifact-box--astro { flex-direction: column; text-align: center; }
+  .floating-card, .floating-card--artifact { width: min(90vw, 390px); }
+  .deck-stage { height: 420px; }
+  .floating-deck--horizons .deck-stage { height: 490px; }
+  .floating-metrics { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-card.is-active .fc-float { animation: none !important; }
 }
 
 /* Responsive */

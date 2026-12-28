@@ -108,7 +108,7 @@ if (finePointer && !reducedMotion && cursorDot && cursorRing) {
     document.body.classList.remove("cursor-active");
   });
 
-  document.querySelectorAll("a, button, input, .foundation-mini, .horizon-card, .slider-btn").forEach((el) => {
+  document.querySelectorAll("a, button, input, .floating-card, .deck-btn, .deck-dot").forEach((el) => {
     el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
     el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
   });
@@ -429,7 +429,7 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 }
 
 // =========================================================
-// 6. Phase 2: Interactive Glass Card Sliders & Specular Sheen
+// 6. Phase 3: Floating 3D Spatial Card Decks & Specular Sheen
 // =========================================================
 document.querySelectorAll(".specular-card").forEach((card) => {
   card.addEventListener("pointermove", (e) => {
@@ -443,76 +443,121 @@ document.querySelectorAll(".specular-card").forEach((card) => {
   });
 });
 
-document.querySelectorAll(".glass-slider").forEach((slider) => {
-  const id = slider.id;
-  const cards = Array.from(slider.querySelectorAll(".slider-card"));
-  const prevBtn = document.querySelector(`[data-slider-prev="${id}"]`);
-  const nextBtn = document.querySelector(`[data-slider-next="${id}"]`);
-  const dotsWrap = document.querySelector(`[data-dots-for="${id}"]`);
-  if (!cards.length) return;
+document.querySelectorAll(".floating-deck").forEach((deck) => {
+  const id = deck.id;
+  const items = Array.from(deck.querySelectorAll("[data-deck-item]"));
+  const n = items.length;
+  if (!n) return;
 
-  const dots = dotsWrap ? cards.map((_, i) => {
+  const prevBtn = document.querySelector(`[data-deck-prev="${id}"]`);
+  const nextBtn = document.querySelector(`[data-deck-next="${id}"]`);
+  const dotsWrap = document.querySelector(`[data-deck-dots="${id}"]`);
+  let active = 0;
+
+  const dots = dotsWrap ? items.map((_, i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "slider-dot" + (i === 0 ? " is-active" : "");
-    b.setAttribute("aria-label", `Go to slide ${i + 1}`);
-    b.addEventListener("click", () => {
-      cards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-    });
+    b.className = "deck-dot" + (i === 0 ? " is-active" : "");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", `Slide ${i + 1}`);
+    b.setAttribute("aria-selected", String(i === 0));
+    b.addEventListener("click", () => goTo(i));
     dotsWrap.appendChild(b);
     return b;
   }) : [];
 
-  function stepSize() {
-    if (cards.length < 2) return cards[0].offsetWidth;
-    return cards[1].offsetLeft - cards[0].offsetLeft;
+  function shortestOffset(idx) {
+    let diff = idx - active;
+    if (diff > n / 2) diff -= n;
+    if (diff < -n / 2) diff += n;
+    return diff;
   }
 
-  function updateUI() {
-    const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
-    const active = Math.min(cards.length - 1, Math.round(slider.scrollLeft / Math.max(1, stepSize())));
-    dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
-    if (prevBtn) prevBtn.disabled = slider.scrollLeft <= 6;
-    if (nextBtn) nextBtn.disabled = slider.scrollLeft >= maxScroll - 6;
+  function layout() {
+    const compact = window.innerWidth <= 860;
+    const xStep = compact ? 52 : 66;
+    items.forEach((el, i) => {
+      const d = shortestOffset(i);
+      const absD = Math.abs(d);
+      const isActive = d === 0;
+      el.classList.toggle("is-active", isActive);
+      el.setAttribute("aria-hidden", String(!isActive && absD > 1));
+
+      if (isActive) {
+        el.style.transform = `translate3d(0%, 0px, 0px) rotateY(0deg) scale(1)`;
+        el.style.opacity = "1";
+        el.style.filter = "none";
+        el.style.zIndex = "6";
+        el.style.pointerEvents = "auto";
+      } else if (absD === 1) {
+        const sign = d > 0 ? 1 : -1;
+        el.style.transform = `translate3d(${sign * xStep}%, ${compact ? 18 : 22}px, -170px) rotateY(${-sign * 18}deg) rotateZ(${sign * 1.4}deg) scale(${compact ? 0.78 : 0.84})`;
+        el.style.opacity = compact ? "0.34" : "0.56";
+        el.style.filter = "blur(1.2px)";
+        el.style.zIndex = "3";
+        el.style.pointerEvents = "auto";
+      } else {
+        const sign = d >= 0 ? 1 : -1;
+        el.style.transform = `translate3d(${sign * (xStep + 34)}%, 36px, -310px) rotateY(${-sign * 26}deg) scale(0.7)`;
+        el.style.opacity = "0.14";
+        el.style.filter = "blur(3px)";
+        el.style.zIndex = "1";
+        el.style.pointerEvents = "none";
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === active);
+      dot.setAttribute("aria-selected", String(i === active));
+    });
   }
 
-  if (prevBtn) prevBtn.addEventListener("click", () => slider.scrollBy({ left: -stepSize(), behavior: "smooth" }));
-  if (nextBtn) nextBtn.addEventListener("click", () => slider.scrollBy({ left: stepSize(), behavior: "smooth" }));
+  function goTo(nextIdx, silent = false) {
+    const wrapped = ((nextIdx % n) + n) % n;
+    if (wrapped === active) return;
+    active = wrapped;
+    layout();
+    if (!silent && typeof window.__tovenzaChime === "function") {
+      window.__tovenzaChime(active);
+    }
+  }
 
-  // Keyboard arrow navigation when slider is focused
-  slider.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); slider.scrollBy({ left: stepSize(), behavior: "smooth" }); }
-    if (e.key === "ArrowLeft")  { e.preventDefault(); slider.scrollBy({ left: -stepSize(), behavior: "smooth" }); }
+  items.forEach((el, i) => {
+    el.addEventListener("click", (e) => {
+      if (i !== active && !e.target.closest("a, button, input")) {
+        e.preventDefault();
+        goTo(i);
+      }
+    });
   });
 
-  // Smooth desktop drag-to-scroll (preserves clean click vs drag!)
-  let dragging = false, startX = 0, startScroll = 0, moved = false;
-  slider.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch") return;
-    dragging = true;
-    moved = false;
+  if (prevBtn) prevBtn.addEventListener("click", () => goTo(active - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => goTo(active + 1));
+
+  deck.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(active + 1); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(active - 1); }
+  });
+
+  // Swipe / drag gesture (skip range inputs so interactive dials scrub cleanly!)
+  let down = false, startX = 0;
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("input, button, a")) return;
+    down = true;
     startX = e.clientX;
-    startScroll = slider.scrollLeft;
-    slider.classList.add("is-dragging");
   });
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
+  window.addEventListener("pointerup", (e) => {
+    if (!down) return;
+    down = false;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 5) moved = true;
-    slider.scrollLeft = startScroll - dx;
+    if (Math.abs(dx) > 48) {
+      goTo(dx < 0 ? active + 1 : active - 1);
+    }
   });
-  window.addEventListener("pointerup", () => {
-    if (!dragging) return;
-    dragging = false;
-    slider.classList.remove("is-dragging");
-  });
-  slider.addEventListener("click", (e) => {
-    if (moved) { e.preventDefault(); moved = false; }
-  }, true);
 
-  slider.addEventListener("scroll", updateUI, { passive: true });
-  window.addEventListener("resize", updateUI, { passive: true });
-  updateUI();
+  window.addEventListener("resize", layout, { passive: true });
+  layout();
 });
 
 // =========================================================

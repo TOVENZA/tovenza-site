@@ -11,7 +11,7 @@
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228f" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228g" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
@@ -153,7 +153,12 @@
 
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
-    <div class="topbar-spacer" aria-hidden="true"></div>
+    <div class="topbar-left">
+      <button type="button" class="sound-toggle magnetic" id="soundToggle" aria-pressed="false" aria-label="Toggle ambient crystal soundscape">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound</span>
+      </button>
+    </div>
     <a class="brand" href="/" aria-label="TOVENZA home">
       <img class="brand-icon" src="/assets/tovenza-icon.svg" alt="" width="24" height="24" />
       <span class="brand-word">TOVENZA</span>
@@ -178,109 +183,182 @@
     </section>
 
     <section class="story-section foundations-prime" id="foundations" data-chapter="01" data-label="Foundations" aria-labelledby="foundations-prime-title">
-      <div class="glass-panel foundations-prime-panel">
-        <div class="panel-header-row">
-          <div class="panel-header">
-            <p class="eyebrow k-reveal"><span>Institutional Architecture</span></p>
-            <h1 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h1>
-            <p class="lede">
-              Precision, restraint, and permanence across four pillars — crafted in clarity, not noise.
-            </p>
-          </div>
-          <div class="slider-controls" aria-label="Foundations slider controls">
-            <button type="button" class="slider-btn magnetic" data-slider-prev="foundationsSlider" aria-label="Previous foundation">←</button>
-            <button type="button" class="slider-btn magnetic" data-slider-next="foundationsSlider" aria-label="Next foundation">→</button>
-          </div>
-        </div>
+      <div class="floating-head">
+        <p class="eyebrow k-reveal"><span>Institutional Architecture</span></p>
+        <h1 id="foundations-prime-title" class="display-title k-reveal"><span>Four <em>Foundations.</em></span></h1>
+        <p class="lede floating-lede">
+          Precision, restraint, and permanence across four floating pillars — crafted in clarity, not noise.
+        </p>
+      </div>
 
-        <div class="glass-slider" id="foundationsSlider" data-slider="foundations" tabindex="0" aria-label="Four Foundations carousel">
-          <div class="slider-track">
-            <a class="foundation-mini slider-card specular-card" href="/foundations#roots">
-              <span class="mini-roman">I</span>
-              <h3 class="mini-title">Roots</h3>
+      <div class="floating-deck" id="foundationsDeck" tabindex="0" role="region" aria-label="Four Foundations 3D card deck">
+        <div class="deck-stage">
+          <article class="floating-card glass-panel specular-card" data-deck-item="0">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">I</span>
+                <span class="fc-index">01 / IV</span>
+              </div>
+              <h3 class="fc-title">Roots</h3>
               <p class="mini-sub">Origin · Identity · Clarity</p>
-              <p class="mini-copy">Know your exact ground — auditing capabilities, values, and real-world context before choosing direction.</p>
-              <span class="slide-cta">Explore Pillar →</span>
-            </a>
-            <a class="foundation-mini slider-card specular-card" href="/foundations#bearings">
-              <span class="mini-roman">II</span>
-              <h3 class="mini-title">Bearings</h3>
+              <p class="fc-copy">Know your exact ground — auditing capabilities, values, and real-world context before choosing direction.</p>
+              <div class="fc-principle">“Strength begins with knowing your exact ground.”</div>
+              <a class="fc-link" href="/foundations#roots">Enter Pillar <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="floating-card glass-panel specular-card" data-deck-item="1">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">II</span>
+                <span class="fc-index">02 / IV</span>
+              </div>
+              <h3 class="fc-title">Bearings</h3>
               <p class="mini-sub">Direction · Judgment · Precision</p>
-              <p class="mini-copy">Disciplined choice over noise — evaluating trade-offs and priorities built to hold under pressure.</p>
-              <span class="slide-cta">Explore Pillar →</span>
-            </a>
-            <a class="foundation-mini slider-card specular-card" href="/foundations#becoming">
-              <span class="mini-roman">III</span>
-              <h3 class="mini-title">Becoming</h3>
+              <p class="fc-copy">Disciplined choice over noise — evaluating trade-offs and priorities built to hold under pressure.</p>
+              <div class="fc-principle">“Progress is measured by direction, not speed.”</div>
+              <a class="fc-link" href="/foundations#bearings">Enter Pillar <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="floating-card glass-panel specular-card" data-deck-item="2">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">III</span>
+                <span class="fc-index">03 / IV</span>
+              </div>
+              <h3 class="fc-title">Becoming</h3>
               <p class="mini-sub">Capability · Evolution · Execution</p>
-              <p class="mini-copy">Durable competence through stronger systems, sharper capability, and deliberate execution.</p>
-              <span class="slide-cta">Explore Pillar →</span>
-            </a>
-            <a class="foundation-mini slider-card specular-card" href="/foundations#legacy">
-              <span class="mini-roman">IV</span>
-              <h3 class="mini-title">Legacy</h3>
+              <p class="fc-copy">Durable competence through stronger systems, sharper capability, and deliberate execution.</p>
+              <div class="fc-principle">“True growth expands what you are capable of sustaining.”</div>
+              <a class="fc-link" href="/foundations#becoming">Enter Pillar <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="floating-card glass-panel specular-card" data-deck-item="3">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">IV</span>
+                <span class="fc-index">04 / IV</span>
+              </div>
+              <h3 class="fc-title">Legacy</h3>
               <p class="mini-sub">Continuity · Stewardship · Endurance</p>
-              <p class="mini-copy">Governance, relationships, and decisions designed to compound trust long after today.</p>
-              <span class="slide-cta">Explore Pillar →</span>
-            </a>
-          </div>
+              <p class="fc-copy">Governance, relationships, and decisions designed to compound trust long after today.</p>
+              <div class="fc-principle">“Achievement defines a moment; stewardship defines an institution.”</div>
+              <a class="fc-link" href="/foundations#legacy">Enter Pillar <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
-
-        <div class="slider-footer">
-          <div class="slider-dots" data-dots-for="foundationsSlider" aria-hidden="true"></div>
-          <span class="slider-hint">Drag, swipe, or use arrows</span>
+        <div class="deck-nav">
+          <button type="button" class="deck-btn magnetic" data-deck-prev="foundationsDeck" aria-label="Previous foundation">←</button>
+          <div class="deck-dots" data-deck-dots="foundationsDeck" role="tablist" aria-label="Select foundation"></div>
+          <button type="button" class="deck-btn magnetic" data-deck-next="foundationsDeck" aria-label="Next foundation">→</button>
         </div>
+        <p class="deck-hint" aria-hidden="true">Click any floating plate, drag, or use arrow keys</p>
+      </div>
 
-        <div class="ethos-metrics">
-          <div class="metric">
-            <span class="metric-num">04</span>
-            <span class="metric-label">Foundations</span>
-          </div>
-          <div class="metric">
-            <span class="metric-num">03</span>
-            <span class="metric-label">Core Horizons</span>
-          </div>
-          <div class="metric">
-            <span class="metric-num">2026</span>
-            <span class="metric-label">Established</span>
-          </div>
+      <div class="floating-metrics">
+        <div class="metric">
+          <span class="metric-num">04</span>
+          <span class="metric-label">Foundations</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">03</span>
+          <span class="metric-label">Core Horizons</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">2026</span>
+          <span class="metric-label">Established</span>
         </div>
       </div>
     </section>
 
     <section class="story-section horizons" id="horizons" data-chapter="02" data-label="Horizons" aria-labelledby="horizons-title">
-      <div class="panel-header-row section-head-row">
-        <div class="section-head">
-          <p class="eyebrow k-reveal"><span>Disciplines</span></p>
-          <h2 id="horizons-title" class="section-title k-reveal"><span>Three <em>Horizons</em></span></h2>
-        </div>
-        <div class="slider-controls" aria-label="Horizons slider controls">
-          <button type="button" class="slider-btn magnetic" data-slider-prev="horizonsSlider" aria-label="Previous horizon">←</button>
-          <button type="button" class="slider-btn magnetic" data-slider-next="horizonsSlider" aria-label="Next horizon">→</button>
-        </div>
+      <div class="floating-head">
+        <p class="eyebrow k-reveal"><span>Interactive Disciplines</span></p>
+        <h2 id="horizons-title" class="section-title k-reveal"><span>Three <em>Horizons</em></span></h2>
+        <p class="lede floating-lede">Explore a live interactive instrument inside every floating glass Horizon.</p>
       </div>
-      <div class="glass-slider" id="horizonsSlider" data-slider="horizons" tabindex="0" aria-label="Three Horizons carousel">
-        <div class="slider-track slider-track--horizons">
-          <article class="glass-panel horizon-card slider-card specular-card">
-            <span class="card-index">I</span>
-            <h3>Career</h3>
-            <p>Compare your skills with a target role and chart decisive, measurable next steps.</p>
+
+      <div class="floating-deck floating-deck--horizons" id="horizonsDeck" tabindex="0" role="region" aria-label="Three Horizons interactive 3D card deck">
+        <div class="deck-stage">
+          <!-- Horizon I: Career Alignment Pulse -->
+          <article class="floating-card floating-card--artifact glass-panel specular-card" data-deck-item="0">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">I</span>
+                <span class="fc-index">Role Alignment Pulse</span>
+              </div>
+              <h3 class="fc-title">Career</h3>
+              <div class="artifact-box">
+                <div class="artifact-score-row">
+                  <span class="artifact-big" id="careerScore">74</span>
+                  <span class="artifact-unit">/ 100 Alignment</span>
+                </div>
+                <div class="artifact-sliders">
+                  <label class="a-slider"><span>Skill Depth</span><input id="careerSkill" type="range" min="10" max="100" value="78" /></label>
+                  <label class="a-slider"><span>Market Demand</span><input id="careerDemand" type="range" min="10" max="100" value="72" /></label>
+                  <label class="a-slider"><span>Leverage</span><input id="careerLev" type="range" min="10" max="100" value="70" /></label>
+                </div>
+                <p class="artifact-note" id="careerPosture">Promising alignment — sharpen the weakest lever next.</p>
+              </div>
+            </div>
           </article>
-          <article class="glass-panel horizon-card slider-card specular-card">
-            <span class="card-index">II</span>
-            <h3>Astrology</h3>
-            <p>Structured Vedic diagnostics and illustrative birth-chart clarity, engineered with mathematical rigor.</p>
+
+          <!-- Horizon II: Astrology Sidereal Ephemeris Dial -->
+          <article class="floating-card floating-card--artifact glass-panel specular-card" data-deck-item="1">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">II</span>
+                <span class="fc-index">Sidereal Ephemeris Dial</span>
+              </div>
+              <h3 class="fc-title">Astrology</h3>
+              <div class="artifact-box artifact-box--astro">
+                <svg class="astro-dial" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" />
+                  <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 5" />
+                  <circle cx="100" cy="100" r="4" fill="currentColor" fill-opacity="0.85" />
+                  <g id="astroHand" transform="rotate(265 100 100)">
+                    <line x1="100" y1="100" x2="100" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="100" cy="18" r="4.5" fill="#9ec8f5" />
+                  </g>
+                </svg>
+                <div class="astro-meta">
+                  <span class="artifact-big artifact-big--sm" id="astroReadout">Dhanu · 12.4°</span>
+                  <span class="artifact-note" id="astroSub">Dec 28 · Sidereal Sun (Lahiri approx.)</span>
+                  <label class="a-slider a-slider--full"><span>Scrub Year</span><input id="astroDay" type="range" min="0" max="364" value="361" /></label>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="glass-panel horizon-card slider-card specular-card">
-            <span class="card-index">III</span>
-            <h3>Learning &amp; Business</h3>
-            <p>Guided skill pathways and focused practice frameworks designed for enduring capability.</p>
+
+          <!-- Horizon III: Learning & Business Compounding Curve -->
+          <article class="floating-card floating-card--artifact glass-panel specular-card" data-deck-item="2">
+            <div class="fc-float">
+              <div class="fc-top">
+                <span class="mini-roman">III</span>
+                <span class="fc-index">Compounding Curve</span>
+              </div>
+              <h3 class="fc-title">Learning &amp; Business</h3>
+              <div class="artifact-box">
+                <div class="artifact-score-row">
+                  <span class="artifact-big" id="learnMult">3.4×</span>
+                  <span class="artifact-unit" id="learnYearsLabel">5 yrs</span>
+                </div>
+                <svg class="learn-svg" viewBox="0 0 280 92" aria-hidden="true">
+                  <path id="learnFlat" d="M8,84 L272,72" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <path id="learnCurve" d="M8,84 L272,18" fill="none" stroke="#9ec8f5" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <label class="a-slider a-slider--full"><span>Horizon</span><input id="learnYears" type="range" min="1" max="10" value="5" /></label>
+                <p class="artifact-note">Compounded institutional capability vs. linear short-term effort.</p>
+              </div>
+            </div>
           </article>
         </div>
-      </div>
-      <div class="slider-footer">
-        <div class="slider-dots" data-dots-for="horizonsSlider" aria-hidden="true"></div>
-        <span class="slider-hint">Swipe to explore</span>
+
+        <div class="deck-nav">
+          <button type="button" class="deck-btn magnetic" data-deck-prev="horizonsDeck" aria-label="Previous horizon">←</button>
+          <div class="deck-dots" data-deck-dots="horizonsDeck" role="tablist" aria-label="Select horizon"></div>
+          <button type="button" class="deck-btn magnetic" data-deck-next="horizonsDeck" aria-label="Next horizon">→</button>
+        </div>
+        <p class="deck-hint" aria-hidden="true">Scrub any instrument or cycle the floating deck</p>
       </div>
     </section>
 
@@ -321,7 +399,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228f" defer></script>
-  <script src="/js/studio.js?v=20261228f" defer></script>
+  <script src="/js/shader.js?v=20261228g" defer></script>
+  <script src="/js/audio.js?v=20261228g" defer></script>
+  <script src="/js/artifacts.js?v=20261228g" defer></script>
+  <script src="/js/studio.js?v=20261228g" defer></script>
 </body>
 </html>
