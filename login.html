@@ -5,15 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Member Login — TOVENZA</title>
   <meta name="description" content="Private invited access for TOVENZA members." />
+  <link rel="canonical" href="https://tovenza.in/login" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TOVENZA" />
+  <meta property="og:title" content="Member Login — TOVENZA" />
+  <meta property="og:description" content="Private invited access for TOVENZA members." />
+  <meta property="og:url" content="https://tovenza.in/login" />
+  <meta property="og:image" content="https://tovenza.in/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Member Login — TOVENZA" />
+  <meta name="twitter:description" content="Private invited access for TOVENZA members." />
+  <meta name="twitter:image" content="https://tovenza.in/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#05070d" />
   <link rel="preload" as="image" href="/assets/butterfly-main-dark.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228g" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228h" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="login">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
   <div class="chapter-indicator" id="chapterIndicator" aria-hidden="true"><span id="chapterNum">00</span><i class="chapter-sep"></i><span id="chapterName">TOVENZA</span></div>
 
@@ -152,6 +167,7 @@
   </div>
 
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-left">
       <button type="button" class="sound-toggle magnetic" id="soundToggle" aria-pressed="false" aria-label="Toggle ambient crystal soundscape">
@@ -167,7 +183,7 @@
       <a class="glass-pill glass-pill--ghost glass-pill--compact magnetic" href="/"><span>← Home</span></a>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="auth-stage" id="top" data-chapter="00" data-label="Access" aria-labelledby="login-title">
       <div class="glass-panel auth-card specular-card">
         <p class="eyebrow k-reveal"><span>Private Access</span></p>
@@ -219,11 +235,11 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228g" defer></script>
-  <script src="/js/audio.js?v=20261228g" defer></script>
-  <script src="/js/artifacts.js?v=20261228g" defer></script>
-  <script src="/js/studio.js?v=20261228g" defer></script>
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/shader.js?v=20261228h" defer></script>
+  <script src="/js/audio.js?v=20261228h" defer></script>
+  <script src="/js/artifacts.js?v=20261228h" defer></script>
+  <script src="/js/studio.js?v=20261228h" defer></script>
 </body>
 </html>

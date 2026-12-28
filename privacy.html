@@ -5,15 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Notice — TOVENZA</title>
   <meta name="description" content="DPDP Act, 2023 Privacy Notice for TOVENZA." />
+  <link rel="canonical" href="https://tovenza.in/privacy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TOVENZA" />
+  <meta property="og:title" content="Privacy Notice — TOVENZA" />
+  <meta property="og:description" content="DPDP Act, 2023 Privacy Notice for TOVENZA." />
+  <meta property="og:url" content="https://tovenza.in/privacy" />
+  <meta property="og:image" content="https://tovenza.in/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Notice — TOVENZA" />
+  <meta name="twitter:description" content="DPDP Act, 2023 Privacy Notice for TOVENZA." />
+  <meta name="twitter:image" content="https://tovenza.in/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="/assets/tovenza-icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#05070d" />
   <link rel="preload" as="image" href="/assets/butterfly-main-dark.png" fetchpriority="high" />
   <link rel="preload" as="font" href="/media/fonts/cormorant.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/cormorant-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/media/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/studio.css?v=20261228g" />
+  <link rel="stylesheet" href="/css/studio.css?v=20261228h" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOVENZA","url":"https://tovenza.in","email":"support@tovenza.in","logo":"https://tovenza.in/assets/apple-touch-icon.png"}</script>
 </head>
 <body data-page="info">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
   <div class="chapter-indicator" id="chapterIndicator" aria-hidden="true"><span id="chapterNum">00</span><i class="chapter-sep"></i><span id="chapterName">TOVENZA</span></div>
 
@@ -152,6 +167,7 @@
   </div>
 
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-left">
       <button type="button" class="sound-toggle magnetic" id="soundToggle" aria-pressed="false" aria-label="Toggle ambient crystal soundscape">
@@ -167,7 +183,7 @@
       <a class="glass-pill glass-pill--login magnetic" href="/login"><span>Login</span></a>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="story-section info-section" id="top" data-chapter="00" data-label="Privacy" aria-labelledby="privacy-title">
       <article class="glass-panel info-card">
         <p class="eyebrow k-reveal"><span>DPDP Privacy Notice</span></p>
@@ -179,7 +195,7 @@
         </div>
         <div class="info-block">
           <h2>Hosting &amp; delivery</h2>
-          <p>Network requests are served securely over HTTPS via Cloudflare and Vercel. GSAP motion scripts are loaded from jsDelivr CDN; typefaces are bundled locally.</p>
+          <p>Network requests are served securely over HTTPS via Cloudflare and Vercel. All scripts, motion libraries, and typefaces are self-hosted with zero third-party CDNs or tracking pixels.</p>
         </div>
         <div class="info-block">
           <h2>Grievance Officer &amp; contact</h2>
@@ -209,11 +225,11 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/js/shader.js?v=20261228g" defer></script>
-  <script src="/js/audio.js?v=20261228g" defer></script>
-  <script src="/js/artifacts.js?v=20261228g" defer></script>
-  <script src="/js/studio.js?v=20261228g" defer></script>
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/shader.js?v=20261228h" defer></script>
+  <script src="/js/audio.js?v=20261228h" defer></script>
+  <script src="/js/artifacts.js?v=20261228h" defer></script>
+  <script src="/js/studio.js?v=20261228h" defer></script>
 </body>
 </html>

@@ -1,264 +1,113 @@
+// P0+P1 Performance-Hardened Unified Engine (Single RAF Loop, Offscreen Star Sprite, Crisp High-Contrast Chapters)
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const pageType = document.body.dataset.page || "home";
 const rootStyle = document.documentElement.style;
 
-// =========================================================
-// 1. Obsidian → Graphite → Sapphire → Mercury → Alabaster Engine
-// =========================================================
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
-const mixRgb = (c1, c2, t) =>
-  `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
-const mixRgba = (c1, c2, t, a1, a2) =>
-  `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(a1, a2, t).toFixed(3)})`;
+const mixRgb = (c1, c2, t) => `rgb(${(lerp(c1[0], c2[0], t)) | 0}, ${(lerp(c1[1], c2[1], t)) | 0}, ${(lerp(c1[2], c2[2], t)) | 0})`;
+const mixRgba = (c1, c2, t, a1, a2) => `rgba(${(lerp(c1[0], c2[0], t)) | 0}, ${(lerp(c1[1], c2[1], t)) | 0}, ${(lerp(c1[2], c2[2], t)) | 0}, ${lerp(a1, a2, t).toFixed(3)})`;
 
-// Stops: [progress, baseRGB, lightFactor (0 = obsidian, 1 = alabaster)]
+// Decisive High-Contrast Chapters — NO washed-out muddy middle grey!
 const chapterStops = {
   home: [
-    [0.0,  [5, 7, 13],     0.0],   // Hero: Midnight Obsidian
-    [0.34, [13, 21, 37],   0.0],   // Four Foundations: Smoked Sapphire
-    [0.7,  [62, 82, 112],  0.42],  // Three Horizons: Liquid Mercury
-    [1.0,  [237, 242, 248], 1.0]   // Closure: Sunlit Alabaster
+    [0.0,  [5, 7, 13],      0.0],   // Hero: Midnight Obsidian
+    [0.36, [10, 18, 36],    0.0],   // Four Foundations: Royal Sapphire
+    [0.72, [12, 22, 46],    0.0],   // Three Horizons: Deep Indigo Velvet (crisp contrast for instruments!)
+    [0.86, [24, 38, 66],    0.15],  // Rapid transition gate
+    [1.0,  [240, 244, 249], 1.0]    // Closure: Pure Sunlit Alabaster
   ],
   foundations: [
-    [0.0,  [5, 7, 13],     0.0],   // Hero: Midnight Obsidian
-    [0.2,  [15, 20, 30],   0.0],   // I Roots: Smoked Graphite
-    [0.44, [17, 32, 56],   0.0],   // II Bearings: Deep Sapphire
-    [0.72, [96, 116, 142], 0.55],  // III Becoming: Liquid Mercury
-    [0.94, [242, 245, 250], 1.0]   // IV Legacy & Closure: Sunlit Alabaster
+    [0.0,  [5, 7, 13],      0.0],   // Hero: Midnight Obsidian
+    [0.24, [13, 19, 32],    0.0],   // I Roots: Smoked Graphite
+    [0.48, [12, 26, 52],    0.0],   // II Bearings: Deep Sapphire
+    [0.74, [18, 32, 58],    0.0],   // III Becoming: Indigo Velvet
+    [0.88, [238, 243, 249], 1.0],   // IV Legacy & Closure: Sunlit Alabaster
+    [1.0,  [244, 247, 251], 1.0]
   ],
-  login: [
-    [0.0, [5, 7, 13],   0.0],
-    [1.0, [14, 22, 38], 0.0]
-  ],
-  info: [
-    [0.0, [5, 7, 13],   0.0],
-    [1.0, [14, 24, 42], 0.0]
-  ]
+  login: [[0.0, [5, 7, 13], 0.0], [1.0, [13, 22, 40], 0.0]],
+  info:  [[0.0, [5, 7, 13], 0.0], [1.0, [13, 22, 40], 0.0]]
 };
 
+let lastPaletteP = -1;
 function applyChapterPalette(p) {
+  if (Math.abs(p - lastPaletteP) < 0.006) return; // Avoid style thrash
+  lastPaletteP = p;
   const stops = chapterStops[pageType] || chapterStops.home;
   let s0 = stops[0], s1 = stops[stops.length - 1];
   for (let i = 0; i < stops.length - 1; i++) {
-    if (p >= stops[i][0] && p <= stops[i + 1][0]) {
-      s0 = stops[i];
-      s1 = stops[i + 1];
-      break;
-    }
+    if (p >= stops[i][0] && p <= stops[i + 1][0]) { s0 = stops[i]; s1 = stops[i + 1]; break; }
   }
-  const span = Math.max(0.0001, s1[0] - s0[0]);
-  const t = clamp01((p - s0[0]) / span);
+  const t = clamp01((p - s0[0]) / Math.max(0.0001, s1[0] - s0[0]));
   const bg = [lerp(s0[1][0], s1[1][0], t), lerp(s0[1][1], s1[1][1], t), lerp(s0[1][2], s1[1][2], t)];
   const light = clamp01(lerp(s0[2], s1[2], t));
+  // Steep S-curve ink flip so contrast NEVER lingers in washed-out grey!
+  const inkT = clamp01((light - 0.42) / 0.18);
 
-  rootStyle.setProperty("--bg-base", `rgb(${Math.round(bg[0])}, ${Math.round(bg[1])}, ${Math.round(bg[2])})`);
-  // High-contrast ink switch smoothly across the mercury threshold
-  const inkT = clamp01((light - 0.38) / 0.34);
-  rootStyle.setProperty("--ink", mixRgb([244, 246, 251], [25, 36, 53], inkT));
-  rootStyle.setProperty("--ink-soft", mixRgba([226, 234, 246], [56, 70, 92], inkT, 0.8, 0.92));
-  rootStyle.setProperty("--ink-muted", mixRgba([182, 198, 222], [96, 114, 138], inkT, 0.72, 0.92));
-  rootStyle.setProperty("--em-color", mixRgb([214, 231, 255], [47, 67, 104], inkT));
-  rootStyle.setProperty("--roman-color", mixRgb([158, 200, 245], [58, 79, 122], inkT));
-  rootStyle.setProperty("--hairline", mixRgba([214, 232, 255], [36, 52, 78], inkT, 0.14, 0.13));
-  rootStyle.setProperty("--glass-bg", mixRgba([14, 20, 34], [255, 255, 255], inkT, 0.56, 0.68));
-  rootStyle.setProperty("--glass-bg-strong", mixRgba([22, 32, 52], [255, 255, 255], inkT, 0.76, 0.88));
-  rootStyle.setProperty("--glass-border", mixRgba([216, 234, 255], [255, 255, 255], inkT, 0.2, 0.92));
-  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [255, 255, 255], inkT, 0.048, 0.6));
-  rootStyle.setProperty("--card-mini-border", mixRgba([216, 234, 255], [255, 255, 255], inkT, 0.15, 0.9));
-  rootStyle.setProperty("--spot-color", mixRgba([88, 138, 210], [200, 224, 248], light, 0.24, 0.42));
-  rootStyle.setProperty("--spot-core", mixRgba([205, 232, 255], [255, 255, 255], light, 0.15, 0.86));
+  rootStyle.setProperty("--bg-base", `rgb(${bg[0] | 0}, ${bg[1] | 0}, ${bg[2] | 0})`);
+  rootStyle.setProperty("--topbar-fade", mixRgba([5, 7, 13], [244, 247, 251], inkT, 0.86, 0.88));
+  rootStyle.setProperty("--ink", mixRgb([245, 247, 252], [22, 32, 48], inkT));
+  rootStyle.setProperty("--ink-soft", mixRgba([226, 235, 248], [52, 66, 88], inkT, 0.84, 0.94));
+  rootStyle.setProperty("--ink-muted", mixRgba([182, 200, 226], [88, 106, 132], inkT, 0.74, 0.94));
+  rootStyle.setProperty("--em-color", mixRgb([214, 233, 255], [40, 62, 100], inkT));
+  rootStyle.setProperty("--roman-color", mixRgb([166, 207, 251], [48, 72, 118], inkT));
+  rootStyle.setProperty("--hairline", mixRgba([214, 232, 255], [32, 48, 74], inkT, 0.15, 0.14));
+  rootStyle.setProperty("--glass-bg", mixRgba([13, 20, 36], [255, 255, 255], inkT, 0.74, 0.78));
+  rootStyle.setProperty("--glass-bg-strong", mixRgba([18, 28, 48], [255, 255, 255], inkT, 0.88, 0.92));
+  rootStyle.setProperty("--glass-border", mixRgba([210, 230, 255], [255, 255, 255], inkT, 0.22, 0.94));
+  rootStyle.setProperty("--card-mini-bg", mixRgba([255, 255, 255], [255, 255, 255], inkT, 0.055, 0.65));
+  rootStyle.setProperty("--card-mini-border", mixRgba([214, 232, 255], [255, 255, 255], inkT, 0.16, 0.92));
   rootStyle.setProperty("--icon-filter", inkT > 0.5 ? "none" : "invert(1) brightness(1.06)");
 
-  // Seamless dark backlit diamond ↔ sunlit Venetian glass butterfly morph!
-  const flyMorph = clamp01((light - 0.34) / 0.42);
-  rootStyle.setProperty("--dark-fly-op", (1 - flyMorph).toFixed(3));
-  rootStyle.setProperty("--light-fly-op", flyMorph.toFixed(3));
+  const flyMorph = clamp01((light - 0.35) / 0.35);
+  rootStyle.setProperty("--dark-fly-op", (1 - flyMorph).toFixed(2));
+  rootStyle.setProperty("--light-fly-op", flyMorph.toFixed(2));
 
-  // Feed live chapter lighting & scroll straight into the GLSL liquid-glass shader!
   window.__tovenzaShaderState = window.__tovenzaShaderState || { light: 0, scroll: 0 };
   window.__tovenzaShaderState.light = light;
   window.__tovenzaShaderState.scroll = p;
 }
 applyChapterPalette(0);
 
-// =========================================================
-// 2. Custom Morphing Crystal Cursor & Magnetic Pills
-// =========================================================
+// Pre-rendered offscreen crystal star sprite (eliminates 80+ createRadialGradient calls/frame!)
+function createStarSprite() {
+  const s = 48;
+  const c = document.createElement("canvas");
+  c.width = s; c.height = s;
+  const g = c.getContext("2d");
+  const mid = s / 2;
+  const halo = g.createRadialGradient(mid, mid, 0, mid, mid, mid);
+  halo.addColorStop(0, "rgba(255,255,255,1)");
+  halo.addColorStop(0.25, "rgba(200,234,255,0.75)");
+  halo.addColorStop(0.6, "rgba(120,180,245,0.22)");
+  halo.addColorStop(1, "rgba(120,180,245,0)");
+  g.fillStyle = halo;
+  g.beginPath(); g.arc(mid, mid, mid, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#fff";
+  g.beginPath();
+  g.moveTo(mid, 4); g.quadraticCurveTo(mid + 2, mid - 2, s - 4, mid);
+  g.quadraticCurveTo(mid + 2, mid + 2, mid, s - 4);
+  g.quadraticCurveTo(mid - 2, mid + 2, 4, mid);
+  g.quadraticCurveTo(mid - 2, mid - 2, mid, 4);
+  g.fill();
+  return c;
+}
+const starSprite = createStarSprite();
+
+// Shared state
+let vw = window.innerWidth, vh = window.innerHeight;
+let mx = vw / 2, my = vh / 2, rx = mx, ry = my;
+let pointerX = 0, pointerY = 0;
+let scrollProgress = 0, scrollVelocity = 0;
+let lastScrollY = window.scrollY, lastScrollTime = performance.now();
+
+const dustCanvas = document.getElementById("dust-canvas");
+const dustCtx = dustCanvas ? dustCanvas.getContext("2d") : null;
+const curCanvas = document.getElementById("cursor-canvas");
+const curCtx = curCanvas ? curCanvas.getContext("2d") : null;
 const cursorDot = document.getElementById("cursorDot");
 const cursorRing = document.getElementById("cursorRing");
-let pointerX = 0, pointerY = 0;
-
-if (finePointer && !reducedMotion && cursorDot && cursorRing) {
-  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-  let rx = mx, ry = my;
-  let active = false;
-
-  window.addEventListener("pointermove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    if (!active) { active = true; document.body.classList.add("cursor-active"); }
-    cursorDot.style.left = `${mx}px`;
-    cursorDot.style.top = `${my}px`;
-  }, { passive: true });
-
-  document.addEventListener("mouseleave", () => {
-    active = false;
-    document.body.classList.remove("cursor-active");
-  });
-
-  document.querySelectorAll("a, button, input, .floating-card, .deck-btn, .deck-dot").forEach((el) => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
-  });
-
-  function stepRing() {
-    rx += (mx - rx) * 0.16;
-    ry += (my - ry) * 0.16;
-    cursorRing.style.left = `${rx}px`;
-    cursorRing.style.top = `${ry}px`;
-    requestAnimationFrame(stepRing);
-  }
-  requestAnimationFrame(stepRing);
-
-  // Subtle magnetic pull on pill buttons
-  document.querySelectorAll(".magnetic").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.26;
-      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-    });
-    el.addEventListener("pointerleave", () => {
-      el.style.transform = "";
-    });
-  });
-}
-
-// =========================================================
-// 3. High-DPI Brightened Star Constellation Trail
-// =========================================================
-const canvas = document.getElementById("dust-canvas");
-const ctx = canvas ? canvas.getContext("2d") : null;
-let scrollProgress = 0;
-let scrollVelocity = 0;
-let lastScrollY = window.scrollY;
-let lastScrollTime = performance.now();
-
-if (canvas && ctx) {
-  let w = 0, h = 0, dpr = 1;
-  const particles = Array.from({ length: 88 }, (_, i) => {
-    const t = Math.random();
-    return {
-      baseX: t,
-      baseY: 0.9 - t * 0.72 + (Math.random() - 0.5) * 0.44,
-      r: 0.9 + Math.random() * 2.1,
-      depth: 0.25 + Math.random() * 1.0,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.0009 + Math.random() * 0.0015,
-      sparkle: i % 8 === 0
-    };
-  });
-  const cursorStars = [];
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
-
-  window.addEventListener("pointermove", (e) => {
-    pointerX = (e.clientX / Math.max(1, w) - 0.5) * 2;
-    pointerY = (e.clientY / Math.max(1, h) - 0.5) * 2;
-    if (!reducedMotion && cursorStars.length < 56) {
-      const count = Math.random() < 0.45 ? 2 : 1;
-      for (let i = 0; i < count; i++) {
-        cursorStars.push({
-          x: e.clientX + (Math.random() - 0.5) * 20,
-          y: e.clientY + (Math.random() - 0.5) * 20,
-          vx: (Math.random() - 0.5) * 0.75,
-          vy: -0.45 - Math.random() * 0.85,
-          size: 2.2 + Math.random() * 3.1,
-          rot: (Math.random() - 0.5) * 0.5,
-          twinklePhase: Math.random() * Math.PI * 2,
-          life: 1
-        });
-      }
-    }
-  }, { passive: true });
-
-  function drawBrightStar(x, y, s, alpha, rot = 0, haloBoost = 1) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-
-    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 3.4 * haloBoost);
-    grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.1)})`);
-    grad.addColorStop(0.28, `rgba(196, 232, 255, ${alpha * 0.76})`);
-    grad.addColorStop(0.62, `rgba(120, 180, 245, ${alpha * 0.3})`);
-    grad.addColorStop(1, "rgba(120, 180, 245, 0)");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(0, 0, s * 3.4 * haloBoost, 0, Math.PI * 2);
-    ctx.fill();
-
-    const arm = s * 2.9;
-    const pinch = s * 0.26;
-    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
-    ctx.beginPath();
-    ctx.moveTo(0, -arm);
-    ctx.quadraticCurveTo(pinch, -pinch, arm, 0);
-    ctx.quadraticCurveTo(pinch, pinch, 0, arm);
-    ctx.quadraticCurveTo(-pinch, pinch, -arm, 0);
-    ctx.quadraticCurveTo(-pinch, -pinch, 0, -arm);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(0, 0, s * 0.45, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function renderDust(now) {
-    ctx.clearRect(0, 0, w, h);
-    for (const p of particles) {
-      const driftX = reducedMotion ? 0 : Math.sin(now * p.speed + p.phase) * 18 + pointerX * -20 * p.depth;
-      const driftY = reducedMotion ? 0 : Math.cos(now * p.speed * 0.9 + p.phase) * 14 + pointerY * -14 * p.depth - scrollProgress * 220 * p.depth;
-      const px = p.baseX * w + driftX;
-      let py = (p.baseY * h + driftY) % h;
-      if (py < 0) py += h;
-      const twinkle = 0.4 + 0.6 * Math.sin(now * 0.0022 + p.phase);
-      if (p.sparkle) drawBrightStar(px, py, p.r * 1.25, twinkle * 0.9, 0, 0.85);
-      else {
-        ctx.fillStyle = `rgba(235, 246, 255, ${twinkle * 0.72})`;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    for (let i = cursorStars.length - 1; i >= 0; i--) {
-      const c = cursorStars[i];
-      c.x += c.vx;
-      c.y += c.vy;
-      c.life -= 0.017;
-      if (c.life <= 0) { cursorStars.splice(i, 1); continue; }
-      const shimmer = 0.78 + 0.22 * Math.sin(now * 0.016 + c.twinklePhase);
-      drawBrightStar(c.x, c.y, c.size * (0.45 + c.life * 0.65), c.life * shimmer, c.rot + (1 - c.life) * 0.4, 1.15);
-    }
-    if (!reducedMotion) requestAnimationFrame(renderDust);
-  }
-  renderDust(performance.now());
-}
-
-// =========================================================
-// 4. Scroll Tracking, Chapter Indicator & Living Wingbeats
-// =========================================================
 const scrollBar = document.getElementById("scrollBar");
 const chapterNum = document.getElementById("chapterNum");
 const chapterName = document.getElementById("chapterName");
@@ -271,13 +120,80 @@ const accentFlaps = [
   { el: document.querySelector("#bflyFg3 .b-flap"), freq: 1.75, phase: 3.1, baseRot: 14, flip: -1 }
 ];
 
+const ambientStars = Array.from({ length: 42 }, (_, i) => {
+  const t = Math.random();
+  return {
+    bx: t,
+    by: 0.92 - t * 0.78 + (Math.random() - 0.5) * 0.45,
+    size: i % 5 === 0 ? 22 : 10 + Math.random() * 8,
+    depth: 0.3 + Math.random() * 0.8,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.0007 + Math.random() * 0.0012
+  };
+});
+const cursorStars = [];
+
+function resizeCanvases() {
+  vw = window.innerWidth;
+  vh = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  for (const c of [dustCanvas, curCanvas]) {
+    if (!c) continue;
+    c.width = (vw * dpr) | 0;
+    c.height = (vh * dpr) | 0;
+    const g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+}
+resizeCanvases();
+window.addEventListener("resize", resizeCanvases, { passive: true });
+
+if (finePointer && !reducedMotion) {
+  let cursorActive = false;
+  window.addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    pointerX = (mx / Math.max(1, vw) - 0.5) * 2;
+    pointerY = (my / Math.max(1, vh) - 0.5) * 2;
+    if (!cursorActive) { cursorActive = true; document.body.classList.add("cursor-active"); }
+    if (cursorDot) { cursorDot.style.left = `${mx}px`; cursorDot.style.top = `${my}px`; }
+
+    if (cursorStars.length < 34 && Math.random() < 0.65) {
+      cursorStars.push({
+        x: mx + (Math.random() - 0.5) * 16,
+        y: my + (Math.random() - 0.5) * 16,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -0.4 - Math.random() * 0.75,
+        size: 14 + Math.random() * 14,
+        life: 1
+      });
+    }
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    cursorActive = false;
+    document.body.classList.remove("cursor-active");
+  });
+
+  document.querySelectorAll("a, button, input, .floating-card, .deck-btn, .deck-dot").forEach((el) => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+  });
+
+  document.querySelectorAll(".magnetic").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate3d(${((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1)}px, 0)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
+
+// Chapter indicator
 const sections = Array.from(document.querySelectorAll("section[data-chapter]"));
 function updateChapter() {
-  const mid = window.scrollY + window.innerHeight * 0.45;
+  const mid = window.scrollY + vh * 0.42;
   let active = sections[0];
-  for (const s of sections) {
-    if (s.offsetTop <= mid) active = s;
-  }
+  for (const s of sections) { if (s.offsetTop <= mid) active = s; }
   if (active && chapterNum && chapterName) {
     chapterNum.textContent = active.dataset.chapter || "00";
     chapterName.textContent = active.dataset.label || "TOVENZA";
@@ -286,7 +202,7 @@ function updateChapter() {
 
 window.addEventListener("scroll", () => {
   const now = performance.now();
-  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const max = Math.max(1, document.documentElement.scrollHeight - vh);
   scrollProgress = clamp01(window.scrollY / max);
   if (scrollBar) scrollBar.style.transform = `scaleX(${scrollProgress})`;
   applyChapterPalette(scrollProgress);
@@ -294,53 +210,89 @@ window.addEventListener("scroll", () => {
 
   const dt = Math.max(16, now - lastScrollTime);
   const dy = Math.abs(window.scrollY - lastScrollY);
-  scrollVelocity = Math.min(4.5, Math.max(scrollVelocity, (dy / dt) * 1.4));
+  scrollVelocity = Math.min(4.0, Math.max(scrollVelocity, (dy / dt) * 1.3));
   lastScrollY = window.scrollY;
   lastScrollTime = now;
 }, { passive: true });
 updateChapter();
 
-if (!reducedMotion) {
-  let wingPhase = 0;
-  let lastT = performance.now();
-  function animateWings(now) {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    scrollVelocity *= Math.pow(0.08, dt);
-    wingPhase += dt * (1 + scrollVelocity * 1.35);
+// =========================================================
+// SINGLE UNIFIED REQUESTANIMATIONFRAME LOOP (Silky 60-120fps!)
+// =========================================================
+let wingPhase = 0;
+let lastFrameT = performance.now();
 
-    if (mainFlap) {
-      const flap = Math.sin(wingPhase * 2.15);
-      const lift = Math.cos(wingPhase * 2.15);
-      const sx = 1 - Math.abs(flap) * 0.14;
-      const ry = flap * 16;
-      const rx = 6 + lift * 9;
-      const hoverY = lift * -16;
-      const rz = Math.sin(wingPhase * 1.05) * 2.2;
-      mainFlap.style.transform = `translate3d(0, ${hoverY.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scaleX(${sx.toFixed(3)})`;
-    }
-    for (const a of accentFlaps) {
-      if (!a.el) continue;
-      const f = Math.sin(wingPhase * a.freq + a.phase);
-      const l = Math.cos(wingPhase * a.freq * 0.85 + a.phase);
-      const sx = (0.76 + 0.24 * Math.abs(f)) * a.flip;
-      const ry = f * 24;
-      const rot = a.baseRot + l * 8;
-      const ty = l * -16;
-      const tx = Math.sin(wingPhase * 0.7 + a.phase) * 10;
-      a.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scaleX(${sx.toFixed(3)})`;
-    }
-    requestAnimationFrame(animateWings);
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastFrameT) / 1000);
+  lastFrameT = now;
+
+  // 1. WebGL Liquid-Glass Shader tick
+  if (typeof window.__tovenzaShaderTick === "function") window.__tovenzaShaderTick(now);
+
+  // 2. Smooth custom cursor ring
+  if (finePointer && cursorRing) {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    cursorRing.style.left = `${rx.toFixed(1)}px`;
+    cursorRing.style.top = `${ry.toFixed(1)}px`;
   }
-  requestAnimationFrame(animateWings);
+
+  // 3. Ambient starfield (BEHIND cards — zero stars covering body copy!)
+  if (dustCtx) {
+    dustCtx.clearRect(0, 0, vw, vh);
+    for (const p of ambientStars) {
+      const px = p.bx * vw + Math.sin(now * p.speed + p.phase) * 14 + pointerX * -14 * p.depth;
+      let py = (p.by * vh + Math.cos(now * p.speed * 0.9 + p.phase) * 10 - scrollProgress * 160 * p.depth) % vh;
+      if (py < 0) py += vh;
+      dustCtx.globalAlpha = 0.35 + 0.55 * Math.sin(now * 0.002 + p.phase);
+      const s = p.size;
+      dustCtx.drawImage(starSprite, px - s / 2, py - s / 2, s, s);
+    }
+    dustCtx.globalAlpha = 1;
+  }
+
+  // 4. Cursor sparkle trail (lightly above)
+  if (curCtx && cursorStars.length > 0) {
+    curCtx.clearRect(0, 0, vw, vh);
+    for (let i = cursorStars.length - 1; i >= 0; i--) {
+      const c = cursorStars[i];
+      c.x += c.vx;
+      c.y += c.vy;
+      c.life -= 0.024;
+      if (c.life <= 0) { cursorStars.splice(i, 1); continue; }
+      curCtx.globalAlpha = c.life * 0.85;
+      const s = c.size * (0.45 + c.life * 0.55);
+      curCtx.drawImage(starSprite, c.x - s / 2, c.y - s / 2, s, s);
+    }
+    curCtx.globalAlpha = 1;
+  }
+
+  // 5. Velocity-reactive crystal wingbeats (pure GPU transforms — zero drop-shadow cost!)
+  scrollVelocity *= Math.pow(0.08, dt);
+  wingPhase += dt * (1 + scrollVelocity * 1.25);
+
+  if (mainFlap) {
+    const flap = Math.sin(wingPhase * 2.15);
+    const lift = Math.cos(wingPhase * 2.15);
+    mainFlap.style.transform = `translate3d(0, ${(lift * -14).toFixed(1)}px, 0) rotateX(${(5 + lift * 8).toFixed(1)}deg) rotateY(${(flap * 15).toFixed(1)}deg) rotateZ(${(Math.sin(wingPhase) * 2).toFixed(1)}deg) scaleX(${(1 - Math.abs(flap) * 0.13).toFixed(3)})`;
+  }
+  for (const a of accentFlaps) {
+    if (!a.el) continue;
+    const f = Math.sin(wingPhase * a.freq + a.phase);
+    const l = Math.cos(wingPhase * a.freq * 0.85 + a.phase);
+    a.el.style.transform = `translate3d(${(Math.sin(wingPhase * 0.7 + a.phase) * 8).toFixed(1)}px, ${(l * -13).toFixed(1)}px, 0) rotate(${(a.baseRot + l * 7).toFixed(1)}deg) rotateY(${(f * 20).toFixed(1)}deg) scaleX(${((0.78 + 0.22 * Math.abs(f)) * a.flip).toFixed(3)})`;
+  }
+
+  requestAnimationFrame(tick);
 }
+if (!reducedMotion) requestAnimationFrame(tick);
 
 // =========================================================
-// 5. GSAP ScrollTrigger Flight & Kinetic Masked Type Reveals
+// GSAP ScrollTrigger Flight & Masked Headline Reveals
 // =========================================================
 if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  const isMobile = window.innerWidth <= 860;
+  const isMobile = vw <= 860;
   const startPose = {
     home:        { x: "0vw",  y: "2vh",  scale: 1,                      rotation: 0 },
     foundations: { x: isMobile ? "22vw" : "34vw", y: isMobile ? "-26vh" : "-14vh", scale: isMobile ? 0.54 : 0.66, rotation: 12 },
@@ -351,77 +303,52 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.set("#bflyMain", { xPercent: -50, yPercent: -50, ...startPose });
 
   if (!reducedMotion) {
-    // Kinetic line-wipe reveals on display headlines
     gsap.utils.toArray(".k-reveal > span").forEach((span) => {
       const inHero = Boolean(span.closest(".hero, .page-hero, .auth-stage, .info-section"));
       gsap.from(span, {
         yPercent: 112,
         opacity: 0,
-        duration: inHero ? 1.05 : 0.9,
+        duration: inHero ? 0.95 : 0.82,
         ease: "power4.out",
-        delay: inHero ? 0.12 : 0,
-        ...(inHero ? {} : {
-          scrollTrigger: { trigger: span.parentElement, start: "top 88%", once: true }
-        })
+        delay: inHero ? 0.08 : 0,
+        ...(inHero ? {} : { scrollTrigger: { trigger: span.parentElement, start: "top 88%", once: true } })
       });
     });
 
-    const flight = gsap.timeline({
-      scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.75 }
-    });
-
+    const flight = gsap.timeline({ scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.65 } });
     if (pageType === "home") {
       flight
-        .to("#bflyMain", { x: isMobile ? "22vw" : "39vw",  y: isMobile ? "-28vh" : "-6vh",  scale: isMobile ? 0.5 : 0.64,  rotation: 14,  ease: "power2.inOut", duration: 0.34 })
-        .to("#bflyMain", { x: isMobile ? "-22vw" : "-39vw", y: isMobile ? "14vh" : "2vh",   scale: isMobile ? 0.54 : 0.7,  rotation: -18, ease: "power2.inOut", duration: 0.36 })
+        .to("#bflyMain", { x: isMobile ? "22vw" : "39vw",  y: isMobile ? "-28vh" : "-4vh",  scale: isMobile ? 0.5 : 0.64,  rotation: 14,  ease: "power2.inOut", duration: 0.34 })
+        .to("#bflyMain", { x: isMobile ? "-22vw" : "-39vw", y: isMobile ? "14vh" : "2vh",   scale: isMobile ? 0.54 : 0.68, rotation: -18, ease: "power2.inOut", duration: 0.36 })
         .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-28vh", scale: isMobile ? 0.52 : 0.62, rotation: 0, ease: "power2.inOut", duration: 0.3 });
     } else if (pageType === "foundations") {
       flight
-        .to("#bflyMain", { x: isMobile ? "24vw" : "30vw",   y: isMobile ? "-10vh" : "2vh",   scale: isMobile ? 0.56 : 0.76, rotation: 14,  ease: "power2.inOut", duration: 0.2 })
-        .to("#bflyMain", { x: isMobile ? "-24vw" : "-30vw", y: isMobile ? "8vh" : "-2vh",    scale: isMobile ? 0.6 : 0.8,   rotation: -16, ease: "power2.inOut", duration: 0.22 })
-        .to("#bflyMain", { x: isMobile ? "24vw" : "30vw",   y: isMobile ? "-8vh" : "4vh",    scale: isMobile ? 0.58 : 0.78, rotation: 16,  ease: "power2.inOut", duration: 0.22 })
-        .to("#bflyMain", { x: isMobile ? "-24vw" : "-30vw", y: isMobile ? "10vh" : "0vh",    scale: isMobile ? 0.6 : 0.8,   rotation: -14, ease: "power2.inOut", duration: 0.2 })
-        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-26vh", scale: isMobile ? 0.54 : 0.66, rotation: 0, ease: "power2.inOut", duration: 0.16 });
+        .to("#bflyMain", { x: isMobile ? "24vw" : "30vw",   y: isMobile ? "-10vh" : "2vh",   scale: isMobile ? 0.54 : 0.74, rotation: 14,  ease: "power2.inOut", duration: 0.2 })
+        .to("#bflyMain", { x: isMobile ? "-24vw" : "-30vw", y: isMobile ? "8vh" : "-2vh",    scale: isMobile ? 0.58 : 0.78, rotation: -16, ease: "power2.inOut", duration: 0.22 })
+        .to("#bflyMain", { x: isMobile ? "24vw" : "30vw",   y: isMobile ? "-8vh" : "4vh",    scale: isMobile ? 0.56 : 0.76, rotation: 16,  ease: "power2.inOut", duration: 0.22 })
+        .to("#bflyMain", { x: isMobile ? "-24vw" : "-30vw", y: isMobile ? "10vh" : "0vh",    scale: isMobile ? 0.58 : 0.78, rotation: -14, ease: "power2.inOut", duration: 0.2 })
+        .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-26vh", scale: isMobile ? 0.54 : 0.64, rotation: 0, ease: "power2.inOut", duration: 0.16 });
     } else if (pageType === "login") {
       flight
-        .to("#bflyMain", { x: isMobile ? "-22vw" : "-32vw", y: isMobile ? "14vh" : "-6vh",  scale: isMobile ? 0.54 : 0.76, rotation: -14, ease: "power2.inOut", duration: 0.55 })
+        .to("#bflyMain", { x: isMobile ? "-22vw" : "-32vw", y: isMobile ? "14vh" : "-6vh",  scale: isMobile ? 0.54 : 0.74, rotation: -14, ease: "power2.inOut", duration: 0.55 })
         .to("#bflyMain", { x: "0vw", y: isMobile ? "-28vh" : "-24vh", scale: isMobile ? 0.56 : 0.66, rotation: 0, ease: "power2.inOut", duration: 0.45 });
     } else {
       flight.to("#bflyMain", { x: isMobile ? "-18vw" : "-30vw", y: "6vh", scale: isMobile ? 0.52 : 0.68, rotation: -12, ease: "power2.inOut", duration: 1 });
     }
 
-    const paths = [
-      { id: "#bflyFg1", x: ["0vw", "6vw", "12vw", "4vw"], y: ["0vh", "-26vh", "-14vh", "-34vh"], s: [1, 1.08, 0.9, 1.0] },
-      { id: "#bflyFg2", x: ["0vw", "-4vw", "8vw", "2vw"], y: ["0vh", "-28vh", "-52vh", "-42vh"], s: [1, 1.04, 1.12, 0.92] },
-      { id: "#bflyFg3", x: ["0vw", "-6vw", "-12vw", "-4vw"], y: ["0vh", "-18vh", "-42vh", "-30vh"], s: [1, 0.92, 1.08, 0.98] },
-      { id: "#bflyFar1", x: ["0vw", "14vw", "6vw", "10vw"], y: ["0vh", "22vh", "-10vh", "6vh"], s: [1, 0.86, 1.06, 0.94] },
-      { id: "#bflyFar2", x: ["0vw", "-10vw", "-16vw", "-6vw"], y: ["0vh", "28vh", "12vh", "-8vh"], s: [1, 1.04, 0.88, 0.94] }
-    ];
-    for (const p of paths) {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 } });
-      tl.to(p.id, { x: p.x[1], y: p.y[1], scale: p.s[1], ease: "sine.inOut", duration: 0.34 })
-        .to(p.id, { x: p.x[2], y: p.y[2], scale: p.s[2], ease: "sine.inOut", duration: 0.36 })
-        .to(p.id, { x: p.x[3], y: p.y[3], scale: p.s[3], ease: "sine.inOut", duration: 0.3 });
-    }
-
-    gsap.to(".glass-wave--tl", { yPercent: -24, xPercent: -10, rotation: -5, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.0 } });
-    gsap.to(".glass-wave--br", { yPercent: 18, xPercent: 10, rotation: 5, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.0 } });
-    gsap.to(".silk-ribbons", { yPercent: -14, scale: 1.08, rotation: -3, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.85 } });
+    gsap.to(".glass-wave--tl", { yPercent: -20, xPercent: -8, rotation: -4, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 } });
+    gsap.to(".glass-wave--br", { yPercent: 16, xPercent: 8, rotation: 4, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.9 } });
+    gsap.to(".silk-ribbons", { yPercent: -12, scale: 1.06, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 0.8 } });
 
     if (finePointer) {
       const tiltEl = document.getElementById("bflyMainTilt");
       if (tiltEl) {
-        const setTiltX = gsap.quickTo(tiltEl, "x", { duration: 0.65, ease: "power3.out" });
-        const setTiltY = gsap.quickTo(tiltEl, "y", { duration: 0.65, ease: "power3.out" });
-        const setRotY = gsap.quickTo(tiltEl, "rotationY", { duration: 0.65, ease: "power3.out" });
-        const setRotX = gsap.quickTo(tiltEl, "rotationX", { duration: 0.65, ease: "power3.out" });
+        const setX = gsap.quickTo(tiltEl, "x", { duration: 0.65, ease: "power3.out" });
+        const setY = gsap.quickTo(tiltEl, "y", { duration: 0.65, ease: "power3.out" });
+        const setRY = gsap.quickTo(tiltEl, "rotationY", { duration: 0.65, ease: "power3.out" });
+        const setRX = gsap.quickTo(tiltEl, "rotationX", { duration: 0.65, ease: "power3.out" });
         window.addEventListener("pointermove", (e) => {
-          const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-          const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-          setTiltX(nx * 24);
-          setTiltY(ny * 16);
-          setRotY(nx * 14);
-          setRotX(ny * -10);
+          setX(pointerX * 20); setY(pointerY * 14); setRY(pointerX * 12); setRX(pointerY * -8);
         }, { passive: true });
       }
     }
@@ -429,18 +356,16 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 }
 
 // =========================================================
-// 6. Phase 3: Floating 3D Spatial Card Decks & Specular Sheen
+// Fixed Floating 3D Spatial Card Decks (Zero Overlap, Full Width!)
 // =========================================================
 document.querySelectorAll(".specular-card").forEach((card) => {
   card.addEventListener("pointermove", (e) => {
     const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
-    card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+    card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+    card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
     card.style.setProperty("--spec-op", "1");
   });
-  card.addEventListener("pointerleave", () => {
-    card.style.setProperty("--spec-op", "0");
-  });
+  card.addEventListener("pointerleave", () => { card.style.setProperty("--spec-op", "0"); });
 });
 
 document.querySelectorAll(".floating-deck").forEach((deck) => {
@@ -452,6 +377,11 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
   const prevBtn = document.querySelector(`[data-deck-prev="${id}"]`);
   const nextBtn = document.querySelector(`[data-deck-next="${id}"]`);
   const dotsWrap = document.querySelector(`[data-deck-dots="${id}"]`);
+  const live = document.createElement("span");
+  live.className = "sr-only";
+  live.setAttribute("aria-live", "polite");
+  deck.appendChild(live);
+
   let active = 0;
 
   const dots = dotsWrap ? items.map((_, i) => {
@@ -459,7 +389,7 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
     b.type = "button";
     b.className = "deck-dot" + (i === 0 ? " is-active" : "");
     b.setAttribute("role", "tab");
-    b.setAttribute("aria-label", `Slide ${i + 1}`);
+    b.setAttribute("aria-label", `Slide ${i + 1} of ${n}`);
     b.setAttribute("aria-selected", String(i === 0));
     b.addEventListener("click", () => goTo(i));
     dotsWrap.appendChild(b);
@@ -475,7 +405,7 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
 
   function layout() {
     const compact = window.innerWidth <= 860;
-    const xStep = compact ? 52 : 66;
+    const xPx = compact ? Math.round(window.innerWidth * 0.56) : Math.round(Math.min(390, window.innerWidth * 0.3));
     items.forEach((el, i) => {
       const d = shortestOffset(i);
       const absD = Math.abs(d);
@@ -484,23 +414,20 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
       el.setAttribute("aria-hidden", String(!isActive && absD > 1));
 
       if (isActive) {
-        el.style.transform = `translate3d(0%, 0px, 0px) rotateY(0deg) scale(1)`;
+        el.style.transform = `translate3d(0px, 0px, 0px) rotateY(0deg) scale(1)`;
         el.style.opacity = "1";
-        el.style.filter = "none";
         el.style.zIndex = "6";
         el.style.pointerEvents = "auto";
       } else if (absD === 1) {
         const sign = d > 0 ? 1 : -1;
-        el.style.transform = `translate3d(${sign * xStep}%, ${compact ? 18 : 22}px, -170px) rotateY(${-sign * 18}deg) rotateZ(${sign * 1.4}deg) scale(${compact ? 0.78 : 0.84})`;
-        el.style.opacity = compact ? "0.34" : "0.56";
-        el.style.filter = "blur(1.2px)";
+        el.style.transform = `translate3d(${sign * xPx}px, ${compact ? 14 : 18}px, -160px) rotateY(${-sign * 16}deg) scale(${compact ? 0.78 : 0.84})`;
+        el.style.opacity = compact ? "0.28" : "0.52";
         el.style.zIndex = "3";
         el.style.pointerEvents = "auto";
       } else {
         const sign = d >= 0 ? 1 : -1;
-        el.style.transform = `translate3d(${sign * (xStep + 34)}%, 36px, -310px) rotateY(${-sign * 26}deg) scale(0.7)`;
-        el.style.opacity = "0.14";
-        el.style.filter = "blur(3px)";
+        el.style.transform = `translate3d(${sign * Math.round(xPx * 1.45)}px, 32px, -300px) rotateY(${-sign * 24}deg) scale(0.7)`;
+        el.style.opacity = "0.08";
         el.style.zIndex = "1";
         el.style.pointerEvents = "none";
       }
@@ -517,9 +444,9 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
     if (wrapped === active) return;
     active = wrapped;
     layout();
-    if (!silent && typeof window.__tovenzaChime === "function") {
-      window.__tovenzaChime(active);
-    }
+    const title = items[active].querySelector(".fc-title")?.textContent?.trim();
+    if (title) live.textContent = `Showing ${title} (${active + 1} of ${n})`;
+    if (!silent && typeof window.__tovenzaChime === "function") window.__tovenzaChime(active);
   }
 
   items.forEach((el, i) => {
@@ -540,29 +467,23 @@ document.querySelectorAll(".floating-deck").forEach((deck) => {
     if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(active - 1); }
   });
 
-  // Swipe / drag gesture (skip range inputs so interactive dials scrub cleanly!)
   let down = false, startX = 0;
   deck.addEventListener("pointerdown", (e) => {
     if (e.target.closest("input, button, a")) return;
-    down = true;
-    startX = e.clientX;
+    down = true; startX = e.clientX;
   });
   window.addEventListener("pointerup", (e) => {
     if (!down) return;
     down = false;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 48) {
-      goTo(dx < 0 ? active + 1 : active - 1);
-    }
+    if (Math.abs(dx) > 48) goTo(dx < 0 ? active + 1 : active - 1);
   });
 
   window.addEventListener("resize", layout, { passive: true });
   layout();
 });
 
-// =========================================================
-// 7. Dedicated Login Page Form Handler
-// =========================================================
+// Login form handler
 const loginForm = document.getElementById("loginForm");
 const loginEmail = document.getElementById("loginEmail");
 const loginStatus = document.getElementById("loginStatus");
